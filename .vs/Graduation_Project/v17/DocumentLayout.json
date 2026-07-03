@@ -1,0 +1,361 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\HP\\Downloads\\Graduation_Project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\models\\tailorsettingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:models\\tailorsettingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\controllers\\tailorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:controllers\\tailorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\controllers\\shopcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:controllers\\shopcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\tailor\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\tailor\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\tailor\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\tailor\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\tailor\\orders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\tailor\\orders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\tailor\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\tailor\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\order\\favorites.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\order\\favorites.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\order\\tracking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\order\\tracking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\order\\customorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\order\\customorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\order\\booking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\order\\booking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\shop\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\shop\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\wwwroot\\js\\shop.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:wwwroot\\js\\shop.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\wwwroot\\css\\shop.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:wwwroot\\css\\shop.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\tailor\\settings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\tailor\\settings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\wwwroot\\js\\productindex.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:wwwroot\\js\\productindex.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|c:\\users\\hp\\downloads\\graduation_project\\wwwroot\\css\\productindex.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{1E949157-DFF3-4833-9871-892F70A5FB09}|Graduation_Project.csproj|solutionrelative:wwwroot\\css\\productindex.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 15,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Favorites.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Order\\Favorites.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\Favorites.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Order\\Favorites.cshtml",
+              "RelativeToolTip": "Views\\Order\\Favorites.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAQwD0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-15T22:41:45.129Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Tracking.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Order\\Tracking.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\Tracking.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Order\\Tracking.cshtml",
+              "RelativeToolTip": "Views\\Order\\Tracking.cshtml",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAQwGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-15T22:40:53.788Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "CustomOrder.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Order\\CustomOrder.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\CustomOrder.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Order\\CustomOrder.cshtml",
+              "RelativeToolTip": "Views\\Order\\CustomOrder.cshtml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAQwHQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-15T22:40:05.399Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Booking.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Order\\Booking.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\Booking.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Order\\Booking.cshtml",
+              "RelativeToolTip": "Views\\Order\\Booking.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAQwLYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-15T22:39:18.115Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "Controllers\\OrderController.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "Controllers\\OrderController.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAqwG0AAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-15T16:02:30.32Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Shop.js",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\wwwroot\\js\\Shop.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\Shop.js",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\wwwroot\\js\\Shop.js",
+              "RelativeToolTip": "wwwroot\\js\\Shop.js",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAgwHsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-15T15:54:20.92Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Shop.css",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\wwwroot\\css\\Shop.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\Shop.css",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\wwwroot\\css\\Shop.css",
+              "RelativeToolTip": "wwwroot\\css\\Shop.css",
+              "ViewState": "AgIAAK4BAAAAAAAAAAAuwNYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-15T15:53:54.212Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Shop\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shop\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Shop\\Index.cshtml",
+              "RelativeToolTip": "Views\\Shop\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-15T15:52:55.61Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ShopController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Controllers\\ShopController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ShopController.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Controllers\\ShopController.cs",
+              "RelativeToolTip": "Controllers\\ShopController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-15T14:54:44.081Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Settings.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Settings.cshtml",
+              "RelativeDocumentMoniker": "Views\\Tailor\\Settings.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Settings.cshtml",
+              "RelativeToolTip": "Views\\Tailor\\Settings.cshtml",
+              "ViewState": "AgIAADsAAAAAAAAAAAAAAHQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T20:45:32.505Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Orders.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Orders.cshtml",
+              "RelativeDocumentMoniker": "Views\\Tailor\\Orders.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Orders.cshtml",
+              "RelativeToolTip": "Views\\Tailor\\Orders.cshtml",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAAAMMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T20:44:46.045Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Tailor\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Tailor\\Dashboard.cshtml",
+              "ViewState": "AgIAACAAAAAAAAAAAAAAwIwAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T20:44:10.642Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Tailor\\Details.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Details.cshtml",
+              "RelativeToolTip": "Views\\Tailor\\Details.cshtml",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAQwGUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T20:43:28.285Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Tailor\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Tailor\\Index.cshtml",
+              "RelativeToolTip": "Views\\Tailor\\Index.cshtml",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAQwG8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T20:42:25.728Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TailorSettingsViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Models\\TailorSettingsViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\TailorSettingsViewModel.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Models\\TailorSettingsViewModel.cs",
+              "RelativeToolTip": "Models\\TailorSettingsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T17:39:07.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TailorController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Controllers\\TailorController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TailorController.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Controllers\\TailorController.cs",
+              "RelativeToolTip": "Controllers\\TailorController.cs",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAswE0AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-13T17:30:40.545Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPYAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-13T17:29:00.029Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ProductIndex.js",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\wwwroot\\js\\ProductIndex.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\ProductIndex.js",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\wwwroot\\js\\ProductIndex.js",
+              "RelativeToolTip": "wwwroot\\js\\ProductIndex.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-13T17:28:43.027Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ProductIndex.css",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\wwwroot\\css\\ProductIndex.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\ProductIndex.css",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\wwwroot\\css\\ProductIndex.css",
+              "RelativeToolTip": "wwwroot\\css\\ProductIndex.css",
+              "ViewState": "AgIAAL8BAAAAAAAAAAAYwOUBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-13T17:27:53.591Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\Graduation_Project\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-13T17:27:05.655Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

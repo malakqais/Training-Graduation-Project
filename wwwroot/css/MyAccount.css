@@ -1,0 +1,115 @@
+﻿/* Sidebar and layout for Account pages */
+.account-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+    margin-bottom: 70px;
+}
+
+.profile-box {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, #f4c7b7, #fff2ec);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b9573d;
+    font-weight: bold;
+    font-size: 28px;
+    overflow: hidden;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .sidebar-links a {
+        background: #fffaf6;
+        padding: 14px;
+        border-radius: 14px;
+        color: #222;
+        transition: 0.3s;
+        text-align: right;
+        display: block;
+    }
+
+        .sidebar-links a.active,
+        .sidebar-links a:hover {
+            background: #d96b4c;
+            color: white;
+            text-decoration: none;
+        }
+
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.order-card {
+    background: #fffaf6;
+    border: 1px solid #f0dfd7;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+    .status.pending {
+        background: #fff0c7;
+        color: #a97900;
+    }
+
+    .status.in-progress {
+        background: #d1ecf1;
+        color: #0c5460;
+    }
+
+    .status.completed {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status.cancelled {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+/* Favorites layout styling inside account */
+.tailor-card {
+    background: #fffaf6;
+    border: 1px solid #f0dfd7;
+    border-radius: 18px;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+    .tailor-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+@media(max-width:900px) {
+    .account-layout,
+    .orders-grid {
+        grid-template-columns: 1fr;
+    }
+}

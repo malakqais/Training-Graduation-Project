@@ -1,0 +1,139 @@
+@model List<Graduation_Project.Models.ReadyMadeItem>
+@{
+    ViewData["Title"] = "المتجر";
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1>خزانة القطع الجاهزة</h1>
+        <p>تصفح واشترِ أرقى التصاميم المنفذة والجاهزة للتسليم الفوري من خياطي وأتيليهات تيلورهب</p>
+    </div>
+</section>
+
+<section class="container" style="padding: 20px 0;">
+
+    <!-- Filter Bar -->
+    <div class="shop-controls">
+        <div class="search-box">
+            <input type="text" id="shopSearchInput" placeholder="ابحثي عن فستان، بدلة أو اسم الخياط..." onkeyup="filterShop()">
+        </div>
+        <div class="filter-group">
+            <select class="select-filter" id="shopCategoryFilter" onchange="filterShop()">
+                <option value="all">كافة التصنيفات</option>
+                <option value="فساتين">فساتين سهرة</option>
+                <option value="بدلات">بدلات رجالية</option>
+                <option value="عبايات">عبايات وجلابيات</option>
+                <option value="تراثي">أزياء تراثية</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                var sizes = string.IsNullOrEmpty(item.AvailableSizes) ? "Free Size" : item.AvailableSizes;
+                var sizesArray = string.Join("', '", sizes.Split(",").Select(s => s.Trim()));
+
+                <div class="product-card" data-category="@item.Category" data-title="@item.Title" data-tailor="@item.Tailor.Name" data-price="@item.Price" onclick="openProductModal('@item.Title', '@item.Tailor.Name', @item.Price, '@item.Description', '@item.ImageUrl', ['@Html.Raw(sizesArray)'])">
+                    <div class="product-image-container" style="background-image: url('@item.ImageUrl'); background-size: cover; background-position: center; font-size: 0; min-height: 250px;">
+                        <span class="category-badge">@item.Category</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">@item.Title</h3>
+                        <div class="product-tailor">📍 @item.Tailor.Name</div>
+                        <div class="product-sizes">
+                            @foreach(var size in sizes.Split(","))
+                            {
+                                <span class="size-tag">@size.Trim()</span>
+                            }
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">@item.Price JOD</span>
+                            <button class="view-btn">شراء الآن</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #777;">
+                لا توجد تصاميم جاهزة لعرضها في المتجر حالياً.
+            </div>
+        }
+
+    </div>
+</section>
+
+<!-- Product Modal -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeProductModal()">×</button>
+        <div class="modal-left" id="modalIcon">👗</div>
+        <div class="modal-right">
+            <div class="modal-info">
+                <h2 id="modalTitle">اسم المنتج</h2>
+                <div class="modal-tailor">📍 <span id="modalTailor">اسم الخياط</span></div>
+                <p class="modal-desc" id="modalDesc">وصف وتفاصيل المنتج...</p>
+
+                <div class="size-picker">
+                    <h4>المقاس المتاح:</h4>
+                    <div class="size-options" id="modalSizes"></div>
+                </div>
+            </div>
+
+            <div id="loginNotification" style="display: none; background: #fffaf6; border: 1px solid #f0dfd7; color: #b9573d; padding: 15px; border-radius: 12px; margin-bottom: 20px; font-size: 14px; text-align: center;">
+                عذراً، يجب عليك تسجيل الدخول أولاً لإتمام عملية الشراء. <br>
+                <a asp-controller="Account" asp-action="Login" style="display: inline-block; background: #d96b4c; color: white; padding: 8px 20px; border-radius: 10px; margin-top: 10px; text-decoration: none; font-weight: bold;">انقر هنا لتسجيل الدخول</a>
+            </div>
+
+            <div class="modal-footer" id="modalFooterControls">
+                <span class="modal-price" id="modalPrice">0 JOD</span>
+                <button class="checkout-btn" onclick="openCheckout(@((Context.Session.GetInt32("UserId") != null).ToString().ToLower()))">شراء القطعة</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal">
+    <div class="checkout-modal-content">
+        <button class="modal-close" onclick="closeCheckoutModal()">×</button>
+        <h2>تأكيد طلب الشراء</h2>
+
+        <form id="purchaseForm" onsubmit="submitPurchase(event)">
+            <div class="form-group">
+                <label>اسم المستلم</label>
+                <input type="text" id="custName" required placeholder="أدخل اسمك الكامل">
+            </div>
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="text" id="custPhone" required placeholder="079xxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>عنوان التوصيل بالتفصيل</label>
+                <input type="text" id="custAddress" required placeholder="المحافظة، اسم الشارع، رقم البناية">
+            </div>
+
+            <div style="background:#fffaf6; padding:10px 15px; border-radius:10px; margin: 15px 0; border:1px solid #f0dfd7; font-size:13px; color:#555;">
+                <p>المنتج: <strong id="checkoutProductTitle">فستان</strong></p>
+                <p>الإجمالي (شامل التوصيل): <strong id="checkoutPriceText" style="color:#d96b4c;">0 JOD</strong></p>
+            </div>
+
+            <button type="submit" class="form-submit-btn">تأكيد وتوصيل الطلب</button>
+        </form>
+
+        <div class="success-box" id="purchaseSuccess">
+            🎉 تم تسجيل طلب الشراء بنجاح!
+            رقم الطلب الخاص بك هو <strong id="purchaseOrderId"></strong>. سنقوم بالتواصل معك لتأكيد موعد التوصيل خلال 24 ساعة.
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Shop.js" asp-append-version="true"></script>
+}

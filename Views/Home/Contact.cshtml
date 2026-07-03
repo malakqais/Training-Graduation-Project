@@ -1,0 +1,113 @@
+﻿@model Graduation_Project.Models.Contact
+
+<section class="hero-contact">
+    <div class="container">
+        <span class="badge">✉ تواصل معنا</span>
+        <h1>نحن هنا لمساعدتك</h1>
+        <p>
+            هل لديك سؤال أو استفسار نحن نحب أن نسمع منك
+            تواصل معنا وسنرد عليك في أقرب وقت ممكن
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="contact-layout">
+
+            <div class="contact-info">
+                <h2>معلومات التواصل</h2>
+                <div class="info-list">
+                    <div class="info-box">
+                        <div class="info-icon">✉</div>
+                        <div>
+                            <h3>البريد الإلكتروني</h3>
+                            <p>support@tailorhub.jo</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-icon">☎</div>
+                        <div>
+                            <h3>رقم الهاتف</h3>
+                            <p>+962 7 9012 3456</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-icon">⌖</div>
+                        <div>
+                            <h3>الموقع</h3>
+                            <p>عمان الأردن</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-icon">◴</div>
+                        <div>
+                            <h3>ساعات العمل</h3>
+                            <p>الأحد - الخميس 9 ص - 6 م</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-box">
+                    <iframe src="https://www.google.com/maps?q=Amman%20Jordan%20office&output=embed"
+                            width="100%" height="100%" style="border:0; border-radius:18px;" allowfullscreen=""
+                            loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2>أرسل رسالتك</h2>
+                @if (ViewBag.SuccessMessage != null)
+                {
+                    <div class="success-message" style="display: block;">
+                        @ViewBag.SuccessMessage
+                    </div>
+                }
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="error-message" style="display: block;">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                <form id="contactForm" asp-controller="Home" asp-action="Contact" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="input-group">
+                        <label for="FullName">الاسم الكامل</label>
+                        <input type="text" id="FullName" name="FullName" required placeholder="أدخل اسمك الكامل">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Email">البريد الإلكتروني</label>
+                        <input type="email" id="Email" name="Email" required placeholder="example@domain.com">
+                    </div>
+
+                    <div class="input-group full">
+                        <label for="Message">الرسالة</label>
+                        <textarea id="Message" name="Message" required placeholder="اكتب رسالتك هنا..."></textarea>
+                    </div>
+
+                    <button type="submit" class="send-btn">إرسال الرسالة</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="faq-section">
+    <div class="container">
+        <div class="faq-box">
+            <h2>هل لديك أي سؤال؟</h2>
+            <p>
+                يمكنك الاطلاع على الأسئلة الشائعة لمعرفة المزيد عن خدماتنا وطريقة استخدام المنصة
+            </p>
+            <a asp-controller="Home" asp-action="About" class="btn-light">شاهد الأسئلة الشائعة</a>
+        </div>
+    </div>
+</section>

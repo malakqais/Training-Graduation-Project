@@ -1,0 +1,101 @@
+﻿@using Microsoft.AspNetCore.Http
+@model Graduation_Project.Models.Tailor
+@{
+    ViewData["Title"] = Model.Name;
+    bool isFavorited = ViewBag.IsFavorited ?? false;
+}
+
+<section class="page-header" style="background: linear-gradient(135deg, #fff2ec, #fffaf6); padding: 50px 0;">
+    <div class="container" style="display:flex; gap:30px; align-items:center; flex-wrap:wrap; text-align:right;">
+        <div style="width:140px; height:140px; border-radius:50%; overflow:hidden; border: 4px solid white; box-shadow:0 8px 24px rgba(0,0,0,0.1);">
+            <img src="@Model.Avatar" alt="@Model.Name" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='/pics/default-tailor.png'">
+        </div>
+        <div style="flex:1; min-width:300px;">
+            <div style="display:flex; align-items:center; gap:15px; margin-bottom:10px;">
+                <h1 style="margin:0; font-size:32px; color:#171717;">@Model.Name</h1>
+                @if (Context.Session.GetInt32("UserId") != null && Context.Session.GetString("UserRole") == "customer")
+                {
+                    <a href="/Order/ToggleFavorite?tailorId=@Model.Id" class="btn-light" style="display:inline-block; text-decoration:none; padding: 6px 16px; border-radius:30px; font-size:14px; background: white; border: 1px solid #ead6cc; color:@(isFavorited ? "#d96b4c" : "#888")">
+                        @(isFavorited ? "❤️ مضاف للمفضلة" : "🤍 أضف للمفضلة")
+                    </a>
+                }
+            </div>
+
+            <p style="color:#d96b4c; font-size:16px; font-weight:bold; margin-bottom:8px;">📍 @Model.City</p>
+
+            <div style="display:flex; gap:20px; font-size:15px; color:#555;">
+                <span>⭐ <strong>@(Model.Rate ?? 5.0)</strong> / 5.0 (التقييم العام)</span>
+                <span>💰 سعر الخدمة المبدئي: <strong>@Model.Price</strong> د.أ</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="booking-flex">
+
+            <!-- Main details about the tailor -->
+            <div class="booking-main">
+                <div class="card">
+                    <h3 style="margin-bottom:15px; border-bottom: 2px solid #fff2ec; padding-bottom:10px; color:#b9573d;">نبذة تعريفية</h3>
+                    <p style="font-size:16px; color:#444; line-height:1.8; white-space:pre-line;">
+                        @Model.Bio
+                    </p>
+                </div>
+
+                <div class="card" style="margin-top: 30px;">
+                    <h3 style="margin-bottom:15px; border-bottom: 2px solid #fff2ec; padding-bottom:10px; color:#b9573d;">الخدمات والتخصصات</h3>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                        @if (!string.IsNullOrEmpty(Model.Service))
+                        {
+                            @foreach (var spec in Model.Service.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                            {
+                                <span class="tag" style="font-size:15px; padding:8px 16px; border-radius:20px;">@spec.Trim()</span>
+                            }
+                        }
+                        else
+                        {
+                            <p style="color:#888;">لم يقم الخياط بإدخال تخصصات محددة بعد.</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- Showcase portfolio gallery -->
+                <div class="card" style="margin-top: 30px;">
+                    <h3 style="margin-bottom:20px; border-bottom: 2px solid #fff2ec; padding-bottom:10px; color:#b9573d;">معرض الأعمال والتصاميم</h3>
+
+                    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:15px;">
+                        <div class="placeholder-img" style="height:150px; font-size:15px;">✂️ فستان سهرة</div>
+                        <div class="placeholder-img" style="height:150px; font-size:15px;">👔 بدلة كلاسيك</div>
+                        <div class="placeholder-img" style="height:150px; font-size:15px;">🧥 عباءة شتوية</div>
+                        <div class="placeholder-img" style="height:150px; font-size:15px;">🧵 فستان خطوبة</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar: Reservation / Booking Options -->
+            <div class="booking-sidebar">
+                <div class="card" style="position:sticky; top:90px; text-align:center; border: 2px solid #fff2ec;">
+                    <h3 style="margin-bottom:15px;">طلب التفصيل والخدمات</h3>
+                    <p style="color:#666; font-size:14px; margin-bottom:20px;">اختر الطريقة المفضلة لبدء تفصيل ملابسك مع الخياط</p>
+
+                    <div style="display:flex; flex-direction:column; gap:12px;">
+                        <a asp-controller="Order" asp-action="Booking" asp-route-tailorId="@Model.Id" class="btn-main" style="width:100%; padding:14px 0;">
+                            📅 حجز موعد للقياس
+                        </a>
+                        <p style="font-size:12px; color:#888;">احجز موعدًا للحضور شخصيًا وتحديد التصاميم والقياسات.</p>
+
+                        <hr style="border:0; border-top:1px solid #f0dfd7; margin: 10px 0;">
+
+                        <a asp-controller="Order" asp-action="CustomOrder" asp-route-tailorId="@Model.Id" class="btn-light" style="width:100%; padding:14px 0; font-weight:bold;">
+                            📐 اطلب تصميمك عن بُعد
+                        </a>
+                        <p style="font-size:12px; color:#888;">أرسل قياساتك وقم برفع صورة التصميم الذي تريده للبدء فوراً.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

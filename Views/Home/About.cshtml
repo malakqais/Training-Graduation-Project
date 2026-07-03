@@ -1,0 +1,136 @@
+@{
+    ViewData["Title"] = "من نحن";
+}
+
+<section class="hero-about">
+    <div class="container">
+        <span class="badge">♡ من نحن</span>
+
+        <h1>عن تيلورهب</h1>
+
+        <p>
+            المنصة الأولى في الأردن التي تربط العملاء بأفضل الخياطين المحترفين
+            لنقدم لك تجربة خياطة مميزة تجمع بين الأصالة والحداثة
+        </p>
+
+        <div class="hero-buttons">
+            <a asp-controller="Tailor" asp-action="Index" class="btn-main">استكشف الخياطين</a>
+            <a asp-controller="Home" asp-action="Contact" class="btn-light">تواصل معنا</a>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="two-cards">
+            <div class="info-card">
+                <div class="card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                </div>
+                <h3>رسالتنا</h3>
+                <p>
+                    نسعى لتسهيل الوصول إلى خياطين موثوقين ومهرة في جميع أنحاء الأردن
+                    ونوفر تجربة طلب سهلة وآمنة للعميل مع دعم أصحاب الحرف المحلية.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </div>
+                <h3>رؤيتنا</h3>
+                <p>
+                    أن نصبح المنصة الرائدة في مجال الخياطة والتصميم المخصص في الأردن
+                    من خلال ربط العملاء بالخياط المناسب بطريقة عصرية وسهلة.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="values-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>قيمنا الأساسية</h2>
+            <p>نؤمن بمجموعة من القيم التي تجعل تجربتك أفضل</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                </div>
+                <h3>الثقة والموثوقية</h3>
+                <p>نعمل على اختيار خياطين موثوقين لضمان تجربة آمنة ومريحة.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <h3>جودة الخدمة</h3>
+                <p>نهتم بجودة التفاصيل من بداية الطلب حتى استلام القطعة.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 3 21 11 14 14 11 21 3 3"></polygon></svg>
+                </div>
+                <h3>سهولة الوصول</h3>
+                <p>نوفر طريقة سهلة لحجز المواعيد وطلب التصاميم من أي مكان.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+                </div>
+                <h3>دعم أصحاب الحرف</h3>
+                <p>نساعد الخياطين المحليين على الوصول إلى عملاء أكثر.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="stats-box">
+            <div class="stat">
+                <h2 id="aboutTailors">+@ViewBag.TailorsCount</h2>
+                <p>خياط محترف</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="aboutOrders">+@ViewBag.OrdersCount</h2>
+                <p>طلب مكتمل</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="aboutCustomers">+@ViewBag.CustomersCount</h2>
+                <p>عميل سعيد</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="aboutCities">+@ViewBag.CitiesCount</h2>
+                <p>مدينة أردنية</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="join-section">
+    <div class="container">
+        <div class="join-icon">♡</div>
+
+        <h2>انضم إلى مجتمع تيلورهب اليوم</h2>
+
+        <p>
+            سواء كنت تبحث عن خياط محترف أو ترغب في تطوير عملك كخياط
+            نحن هنا لمساعدتك في رحلتك
+        </p>
+
+        <div class="hero-buttons">
+            <a asp-controller="Account" asp-action="Register" class="btn-main">انشاء حساب جديد</a>
+            <a asp-controller="Tailor" asp-action="Index" class="btn-light">تصفح الخياطين</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,252 @@
+@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Graduation_Project</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Graduation_Project.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/HomeIndex.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/About.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Contact.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/AccountLogin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/MyAccount.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/AdminDashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ProductIndex.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Shop.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Booking.css" asp-append-version="true" />
+
+
+
+</head>
+<body>
+    @{
+        bool hideNavbar = ViewBag.HideNavbar == true;
+    }
+    @if (Context.Session.GetString("UserRole") != "tailor" && !hideNavbar)
+    {
+        <header>
+        <div class="container" style="display: flex; gap:150px;justify-content: center;align-items: center;">
+            <div>
+                <a asp-controller="Home" asp-action="Index" class="logo">
+                    <span class="logo-box">✂</span>
+                    <span>تيلورهب</span>
+                </a>
+            </div>
+            <div>
+                <nav class="navbar">
+                    <ul class="nav-links">
+                        <li><a asp-controller="Home" asp-action="Index" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">الرئيسية</a></li>
+                        <li><a asp-controller="Tailor" asp-action="Index" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Tailor" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">الخياطون</a></li>
+                        <li><a asp-controller="Shop" asp-action="Index" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Shop" ? "active" : "")">المتجر</a></li>
+
+                        @if (Context.Session.GetInt32("UserId") != null)
+                        {
+                            var sessionRole = Context.Session.GetString("UserRole");
+                            @if (sessionRole == "customer")
+                            {
+                                <li><a asp-controller="Order" asp-action="CustomOrder" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Order" && ViewContext.RouteData.Values["Action"]?.ToString() == "CustomOrder" ? "active" : "")">اطلب التصميم</a></li>
+                                <li><a asp-controller="Order" asp-action="Booking" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Order" && ViewContext.RouteData.Values["Action"]?.ToString() == "Booking" ? "active" : "")">احجز موعد</a></li>
+                                <li><a asp-controller="Order" asp-action="Favorites" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Order" && ViewContext.RouteData.Values["Action"]?.ToString() == "Favorites" ? "active" : "")">المفضلة</a></li>
+                                <li><a asp-controller="Order" asp-action="Tracking" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Order" && ViewContext.RouteData.Values["Action"]?.ToString() == "Tracking" ? "active" : "")">تتبع طلبي</a></li>
+                            }
+                            else if (sessionRole == "tailor")
+                            {
+                                <li><a asp-controller="Tailor" asp-action="Dashboard" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Tailor" && ViewContext.RouteData.Values["Action"]?.ToString() == "Dashboard" ? "active" : "")">لوحة التحكم</a></li>
+                                <li><a asp-controller="Tailor" asp-action="Orders" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Tailor" && ViewContext.RouteData.Values["Action"]?.ToString() == "Orders" ? "active" : "")">طلبات العملاء</a></li>
+                                <li><a asp-controller="Tailor" asp-action="Settings" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Tailor" && ViewContext.RouteData.Values["Action"]?.ToString() == "Settings" ? "active" : "")">إعداداتي</a></li>
+                            }
+                            else if (sessionRole == "admin")
+                            {
+                                <li><a asp-controller="Admin" asp-action="Dashboard" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Admin" ? "active" : "")">لوحة المسؤول</a></li>
+                            }
+                        }
+
+                        <li><a asp-controller="Home" asp-action="About" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "About" ? "active" : "")">من نحن</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "Contact" ? "active" : "")">تواصل معنا</a></li>
+
+                        @if (Context.Session.GetInt32("UserId") != null && Context.Session.GetString("UserRole") == "customer")
+                        {
+                            <li><a asp-controller="Account" asp-action="MyAccount" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["Action"]?.ToString() == "MyAccount" ? "active" : "")">حسابي</a></li>
+                        }
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="menu-btn" onclick="toggleMenu()">☰</div>
+            <div class="auth-buttons" style="display:flex; align-items:center; gap:10px; white-space:nowrap;">
+                @if (Context.Session.GetInt32("UserId") != null)
+                {
+                    <span style="font-size: 14px; color: #555; margin-left: 8px; white-space: nowrap;">مرحباً، @Context.Session.GetString("UserName")</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline; margin:0;">
+                        <button type="submit" class="register-btn" style="background:#b9573d; border:none; cursor:pointer; white-space: nowrap; text-align: center; display: inline-flex; justify-content: center; align-items: center;">تسجيل الخروج</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="login-btn" style="white-space: nowrap;">تسجيل الدخول</a>
+                    <a asp-controller="Account" asp-action="Register" class="register-btn" style="white-space: nowrap;">إنشاء حساب</a>
+                }
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a asp-controller="Home" asp-action="Index">الرئيسية</a>
+            <a asp-controller="Tailor" asp-action="Index">الخياطون</a>
+            <a asp-controller="Shop" asp-action="Index">المتجر</a>
+
+            @if (Context.Session.GetInt32("UserId") != null)
+            {
+                var sessionRole = Context.Session.GetString("UserRole");
+                @if (sessionRole == "customer")
+                {
+                    <a asp-controller="Order" asp-action="CustomOrder">اطلب التصميم</a>
+                    <a asp-controller="Order" asp-action="Booking">احجز موعد</a>
+                    <a asp-controller="Order" asp-action="Favorites">المفضلة</a>
+                    <a asp-controller="Order" asp-action="Tracking">تتبع طلبي</a>
+                    <a asp-controller="Account" asp-action="MyAccount">حسابي</a>
+                }
+                else if (sessionRole == "tailor")
+                {
+                    <a asp-controller="Tailor" asp-action="Dashboard">لوحة التحكم</a>
+                    <a asp-controller="Tailor" asp-action="Orders">الطلبات</a>
+                    <a asp-controller="Tailor" asp-action="Settings">الإعدادات</a>
+                }
+                else if (sessionRole == "admin")
+                {
+                    <a asp-controller="Admin" asp-action="Dashboard">لوحة المسؤول</a>
+                }
+            }
+
+            <a asp-controller="Home" asp-action="About">من نحن</a>
+            <a asp-controller="Home" asp-action="Contact">تواصل معنا</a>
+
+            @if (Context.Session.GetInt32("UserId") != null)
+            {
+                <form asp-controller="Account" asp-action="Logout" method="post" style="padding: 12px 5%; border-bottom: 1px solid #f6e7df;">
+                    <button type="submit" style="background:none; border:none; color:#b9573d; font-size:16px; text-align:right; width:100%; cursor:pointer; font-family:inherit;">تسجيل الخروج</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">تسجيل الدخول</a>
+                <a asp-controller="Account" asp-action="Register">إنشاء حساب</a>
+            }
+        </div>
+        </header>
+    }
+
+    @if (ViewBag.FluidLayout == true)
+    {
+        <main role="main" class="pb-3">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="success-message" style="display: block; background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="error-message" style="display: block; background: #ffebee; color: #c62828; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+            @RenderBody()
+        </main>
+    }
+    else
+    {
+        <div class="container">
+            <main role="main" class="pb-3">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="success-message" style="display: block; background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        @TempData["SuccessMessage"]
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="error-message" style="display: block; background: #ffebee; color: #c62828; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        @TempData["ErrorMessage"]
+                    </div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    }
+
+    @if (Context.Session.GetString("UserRole") != "tailor" && !hideNavbar)
+    {
+        <footer>
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="footer-logo" style="display: flex;">
+                            تيلورهب <span class="logo-box">✂</span>
+                        </div>
+                        <p>
+                            منصة تربط العملاء بأمهر الخياطين في الأردن<br>
+                            لتجربة تفصيل عصرية وموثوقة
+                        </p>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>الخدمات</h3>
+                        <ul>
+                            <li><a asp-controller="Tailor" asp-action="Index">تصفح الخياطين</a></li>
+                            <li><a asp-controller="Order" asp-action="CustomOrder">طلب تصميم مخصص</a></li>
+                            <li><a asp-controller="Order" asp-action="Booking">حجز موعد</a></li>
+                            <li><a asp-controller="Order" asp-action="Tracking">تتبع الطلب</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>عن المنصة</h3>
+                        <ul>
+                            <li><a asp-controller="Home" asp-action="About">من نحن</a></li>
+                            <li><a asp-controller="Home" asp-action="Contact">تواصل معنا</a></li>
+                            <li><a asp-controller="Tailor" asp-action="Index">شروط الاستخدام</a></li>
+                            <li><a asp-controller="Tailor" asp-action="Index">سياسة الخصوصية</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>تواصل معنا</h3>
+                        <ul>
+                            <li>info@tailorhub.jo</li>
+                            <li>+962 7 9012 3456</li>
+                            <li>عمان الأردن</li>
+                        </ul>
+
+                        <div class="social">
+                            <a href="https://www.facebook.com/?locale=ar_AR" target="_blank"> <span>f</span></a>
+                            <a href=" https://x.com/" target="_blank"> <span>x</span></a>
+                            <a href="https://www.linkedin.com/in/malakzoubi/" target="_blank"><span>in</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="copyright">
+                    © @DateTime.UtcNow.Year تيلورهب جميع الحقوق محفوظة
+                </div>
+            </div>
+        </footer>
+    }
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/HomeIndex.js" asp-append-version="true"></script>
+    <script src="~/js/About.js" asp-append-version="true"></script>
+    <script src="~/js/Contact.js" asp-append-version="true"></script>
+    <script src="~/js/AccountLogin.js" asp-append-version="true"></script>
+    <script src="~/js/MyAccount.js" asp-append-version="true"></script>
+    <script src="~/js/AdminDashboard.js" asp-append-version="true"></script>
+    <script src="~/js/ProductIndex.js" asp-append-version="true"></script>
+    <script src="~/js/Shop.js" asp-append-version="true"></script>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

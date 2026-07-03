@@ -1,0 +1,582 @@
+﻿@model Graduation_Project.Models.AdminDashboardViewModel
+@using Microsoft.AspNetCore.Http
+@{
+    Layout = null;
+    var adminName = Context.Session.GetString("UserName") ?? "ملاك الزعبي";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الإدارية | تيلورهب</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="~/css/AdminDashboard.css" asp-append-version="true" />
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="logo-box">✂</span>
+                <span>تيلورهب أدمن</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active" data-target="stats-section">
+                    <a onclick="switchSection('stats-section')">
+                        <span>📊</span>
+                        <span>لوحة الإحصائيات</span>
+                    </a>
+                </li>
+                <li class="sidebar-item" data-target="users-section">
+                    <a onclick="switchSection('users-section')">
+                        <span>👥</span>
+                        <span>إدارة المستخدمين</span>
+                    </a>
+                </li>
+                <li class="sidebar-item" data-target="tailors-section">
+                    <a onclick="switchSection('tailors-section')">
+                        <span>✂️</span>
+                        <span>إدارة الخياطين</span>
+                    </a>
+                </li>
+                <li class="sidebar-item" data-target="orders-section">
+                    <a onclick="switchSection('orders-section')">
+                        <span>📦</span>
+                        <span>إدارة الطلبات</span>
+                    </a>
+                </li>
+                <li class="sidebar-item" data-target="messages-section">
+                    <a onclick="switchSection('messages-section')">
+                        <span>✉️</span>
+                        <span>رسائل التواصل</span>
+                    </a>
+                </li>
+                <li class="sidebar-item" data-target="settings-section">
+                    <a onclick="switchSection('settings-section')">
+                        <span>⚙️</span>
+                        <span>إعدادات المنصة</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a asp-controller="Home" asp-action="Index" class="home-link">
+                    <span>🏠</span>
+                    <span>العودة للرئيسية</span>
+                </a>
+                <form asp-controller="Account" asp-action="Logout" method="post" style="width:100%;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="logout-link">
+                        <span>🚪</span>
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="admin-welcome">
+                    <h1 id="welcomeName">أهلاً، @adminName</h1>
+                    <p>أنت في وضع المدير العام للتحكم بكافة صلاحيات المنصة</p>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀️</button>
+                    <div class="profile-badge">
+                        <div class="profile-avatar">@adminName.Substring(0, 1)</div>
+                        <div class="profile-info">
+                            <h4>@adminName</h4>
+                            <p>المدير العام</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div style="background: rgba(46, 196, 182, 0.15); border: 1px solid var(--success-color); color: var(--success-color); padding: 15px; border-radius: 12px; margin-bottom: 20px; font-weight: 600;">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div style="background: rgba(231, 29, 54, 0.15); border: 1px solid var(--danger-color); color: var(--danger-color); padding: 15px; border-radius: 12px; margin-bottom: 20px; font-weight: 600;">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <!-- 1. Stats Overview Section -->
+            <section id="stats-section" class="dashboard-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>المستخدمين المسجلين</h3>
+                            <h2 id="totalUsersCount">@ViewBag.TotalUsers</h2>
+                        </div>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>الخياطين النشطين</h3>
+                            <h2 id="totalTailorsCount">@ViewBag.TotalTailors</h2>
+                        </div>
+                        <div class="stat-icon">✂️</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>إجمالي الطلبات</h3>
+                            <h2 id="totalOrdersCount">@ViewBag.TotalOrders</h2>
+                        </div>
+                        <div class="stat-icon">📦</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>الأرباح التقديرية</h3>
+                            <h2 id="totalRevenue">@ViewBag.TotalRevenue د.أ</h2>
+                        </div>
+                        <div class="stat-icon">💰</div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities Summary -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><span>🔔</span> أحدث الطلبات المستلمة</h2>
+                        <button class="btn btn-secondary" onclick="switchSection('orders-section')">عرض كل الطلبات</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>العميل</th>
+                                    <th>الخياط</th>
+                                    <th>نوع الخدمة</th>
+                                    <th>السعر</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentOrdersTable">
+                                @if (Model.Bookings.Count == 0)
+                                {
+                                    <tr>
+                                        <td colspan="6" style="text-align:center;color:var(--text-secondary);">لا توجد طلبات جديدة حالياً</td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    @foreach (var booking in Model.Bookings.Take(5))
+                                    {
+                                        <tr>
+                                            <td style="font-weight:700;color:var(--accent-color);">@booking.OrderNumber</td>
+                                            <td>@booking.FullName</td>
+                                            <td>@(booking.Tailor?.Name ?? "مباشر بدون خياط")</td>
+                                            <td>@booking.Service</td>
+                                            <td style="font-weight:600;">@booking.Price د.أ</td>
+                                            <td>
+                                                @{
+                                                    var statusClass = booking.Status switch
+                                                    {
+                                                        "completed" => "badge-completed",
+                                                        "cancelled" => "badge-cancelled",
+                                                        _ => "badge-pending"
+                                                    };
+                                                    var statusText = booking.Status switch
+                                                    {
+                                                        "pending" => "قيد المراجعة",
+                                                        "in_progress" => "قيد التنفيذ",
+                                                        "completed" => "مكتمل",
+                                                        "cancelled" => "ملغي",
+                                                        _ => booking.Status ?? "قيد المراجعة"
+                                                    };
+                                                }
+                                                <span class="badge @statusClass">@statusText</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Users Management Section -->
+            <section id="users-section" class="dashboard-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><span>👥</span> إدارة حسابات المستخدمين</h2>
+                        <div class="panel-actions">
+                            <input type="text" placeholder="بحث باسم أو بريد..." class="search-input" id="userSearch" onkeyup="filterUsers()">
+                            <select class="filter-select" id="userRoleFilter" onchange="filterUsers()">
+                                <option value="all">كافة الأدوار</option>
+                                <option value="customer">عميل</option>
+                                <option value="tailor">خياط</option>
+                                <option value="admin">مسؤول</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الاسم الكامل</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>الهاتف</th>
+                                    <th>المدينة</th>
+                                    <th>الدور</th>
+                                    <th>التحكم</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                @foreach (var user in Model.Users)
+                                {
+                                    <tr data-name="@user.FullName" data-email="@user.Email" data-role="@user.UserType">
+                                        <td style="font-weight:700;">@user.FullName</td>
+                                        <td>@user.Email</td>
+                                        <td>@(user.Phone ?? "-")</td>
+                                        <td>📍 @(user.City ?? "-")</td>
+                                        <td>
+                                            <span class="badge badge-role @user.UserType">
+                                                @(user.UserType == "admin" ? "مسؤول النظام" : (user.UserType == "tailor" ? "خياط" : "عميل"))
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex; gap:8px; align-items:center;">
+                                                <!-- Change Role Form -->
+                                                <form asp-controller="Admin" asp-action="UpdateUserRole" method="post" style="display:inline;">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="userId" value="@user.Id">
+                                                    <select name="newRole" onchange="this.form.submit()" class="filter-select" style="padding: 5px 10px; border-radius:10px; font-size:13px; border:1px solid var(--border-glass); background:var(--bg-primary); color:var(--text-primary);">
+                                                        <option value="customer" selected="@(user.UserType == "customer" ? "selected" : null)">عميل</option>
+                                                        <option value="tailor" selected="@(user.UserType == "tailor" ? "selected" : null)">خياط</option>
+                                                        <option value="admin" selected="@(user.UserType == "admin" ? "selected" : null)">مسؤول</option>
+                                                    </select>
+                                                </form>
+
+                                                <!-- Delete User Form -->
+                                                <form asp-controller="Admin" asp-action="DeleteUser" method="post" onsubmit="return confirm('هل أنت متأكد من حذف هذا المستخدم نهائياً؟')" style="display:inline;">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="userId" value="@user.Id">
+                                                    <button type="submit" class="action-icon delete" title="حذف الحساب">🗑️</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Tailors Management Section -->
+            <section id="tailors-section" class="dashboard-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><span>✂️</span> دليل خياطين المنصة</h2>
+                        <div class="panel-actions">
+                            <input type="text" placeholder="بحث باسم الخياط..." class="search-input" id="tailorSearch" onkeyup="filterTailors()">
+                            <select class="filter-select" id="tailorCityFilter" onchange="filterTailors()">
+                                <option value="all">كافة المدن</option>
+                                <option value="عمان">عمان</option>
+                                <option value="إربد">إربد</option>
+                                <option value="الزرقاء">الزرقاء</option>
+                                <option value="العقبة">العقبة</option>
+                                <option value="السلط">السلط</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الخياط</th>
+                                    <th>المدينة</th>
+                                    <th>الخدمة الرئيسية</th>
+                                    <th>التقييم</th>
+                                    <th>سعر البداية</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tailorsTableBody">
+                                @foreach (var tailor in Model.Tailors)
+                                {
+                                    <tr data-name="@tailor.Name" data-service="@(tailor.Service ?? "")" data-city="@(tailor.City ?? "")">
+                                        <td style="font-weight:700; display:flex; align-items:center; gap:10px;">
+                                            <div class="profile-avatar" style="background:#b9573d; width:28px; height:28px; font-size:12px;">@tailor.Name.Substring(0, 1)</div>
+                                            <div>@tailor.Name @(tailor.IsSeeded == true ? Html.Raw("<span class='badge badge-verified'>✓ موثق</span>") : null)</div>
+                                        </td>
+                                        <td>📍 @(tailor.City ?? "-")</td>
+                                        <td>@(tailor.Service ?? "-")</td>
+                                        <td style="font-weight:700; color:var(--warning-color);">⭐ @(tailor.Rate ?? 5.0)</td>
+                                        <td style="font-weight:600;">يبدأ من @(tailor.Price ?? 0) د.أ</td>
+                                        <td><span class="badge badge-active">نشط</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Orders Control Section -->
+            <section id="orders-section" class="dashboard-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><span>📦</span> إدارة طلبات التفصيل والمواعيد</h2>
+                        <div class="panel-actions">
+                            <input type="text" placeholder="رقم الطلب أو اسم العميل..." class="search-input" id="orderSearch" onkeyup="filterOrders()">
+                            <select class="filter-select" id="orderTypeFilter" onchange="filterOrders()">
+                                <option value="all">كافة أنواع الطلبات</option>
+                                <option value="booking">حجز موعد</option>
+                                <option value="custom">تصميم مخصص</option>
+                            </select>
+                            <select class="filter-select" id="orderStatusFilter" onchange="filterOrders()">
+                                <option value="all">كافة الحالات</option>
+                                <option value="pending">قيد المراجعة</option>
+                                <option value="in_progress">قيد التنفيذ</option>
+                                <option value="completed">مكتمل</option>
+                                <option value="cancelled">ملغي</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>نوع الطلب</th>
+                                    <th>العميل</th>
+                                    <th>الخياط</th>
+                                    <th>الخدمة</th>
+                                    <th>التاريخ والوقت</th>
+                                    <th>السعر</th>
+                                    <th>الحالة</th>
+                                    <th>التحكم</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                @foreach (var booking in Model.Bookings)
+                                {
+                                    <tr data-id="@booking.OrderNumber" data-customer="@booking.FullName" data-tailor="@(booking.Tailor?.Name ?? "")" data-type="@booking.Type" data-status="@(booking.Status ?? "pending")">
+                                        <td style="font-weight:700;color:var(--accent-color);">@booking.OrderNumber</td>
+                                        <td>@(booking.Type == "custom" ? "تفصيل مخصص" : "حجز موعد")</td>
+                                        <td style="font-weight:600;">@booking.FullName</td>
+                                        <td>@(booking.Tailor?.Name ?? "مباشر بدون خياط")</td>
+                                        <td>@booking.Service</td>
+                                        <td>@booking.Date | @booking.Time</td>
+                                        <td style="font-weight:700;">@booking.Price د.أ</td>
+                                        <td>
+                                            @{
+                                                var statusClass = booking.Status switch
+                                                {
+                                                    "completed" => "badge-completed",
+                                                    "cancelled" => "badge-cancelled",
+                                                    _ => "badge-pending"
+                                                };
+                                                var statusText = booking.Status switch
+                                                {
+                                                    "pending" => "قيد المراجعة",
+                                                    "in_progress" => "قيد التنفيذ",
+                                                    "completed" => "مكتمل",
+                                                    "cancelled" => "ملغي",
+                                                    _ => booking.Status ?? "قيد المراجعة"
+                                                };
+                                            }
+                                            <span class="badge @statusClass">@statusText</span>
+                                        </td>
+                                        <td>
+                                            <button class="action-icon edit" onclick="viewOrderDetails('@booking.Id', '@booking.OrderNumber', '@booking.Type', '@booking.FullName', '@booking.Phone', '@booking.City', '@(booking.Tailor?.Name ?? "")', '@booking.Service', '@booking.Price', '@booking.Date', '@booking.Time', '@booking.Notes', '@booking.Chest', '@booking.Waist', '@booking.Hips', '@booking.Shoulder', '@booking.Arm', '@booking.Length')" title="عرض التفاصيل والمقاسات">👁️</button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Messages Section -->
+            <section id="messages-section" class="dashboard-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><span>✉️</span> صندوق رسائل اتصل بنا</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>المرسل</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>نص الرسالة</th>
+                                    <th>التحكم</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messagesTableBody">
+                                @if (Model.Contacts.Count == 0)
+                                {
+                                    <tr>
+                                        <td colspan="4" style="text-align:center;color:var(--text-secondary);">لا توجد رسائل واردة حالياً</td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    @foreach (var msg in Model.Contacts)
+                                    {
+                                        <tr>
+                                            <td style="font-weight:700;">@msg.FullName</td>
+                                            <td><a href="mailto:@msg.Email" style="color:var(--accent-color);">@msg.Email</a></td>
+                                            <td style="max-width:350px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="@msg.Message">@msg.Message</td>
+                                            <td>
+                                                <button class="action-icon edit" onclick="alert('الرسالة الكاملة:\n\nمن: @msg.FullName\nالبريد الإلكتروني: @msg.Email\n\nنص الرسالة:\n@msg.Message')" title="قراءة الرسالة الكاملة">👁️</button>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Settings Section -->
+            <section id="settings-section" class="dashboard-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><span>⚙️</span> إعدادات المنصة العامة</h2>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>إدارة مدن التفصيل</h3>
+                        <p>تحديد المدن المتاحة للتفصيل وحجز المواعيد على المنصة</p>
+                        <div id="citiesBadgeContainer" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <span class="badge" style="background:var(--bg-secondary); border:1px solid var(--border-glass); padding:8px 14px; font-size:14px;">عمان</span>
+                            <span class="badge" style="background:var(--bg-secondary); border:1px solid var(--border-glass); padding:8px 14px; font-size:14px;">إربد</span>
+                            <span class="badge" style="background:var(--bg-secondary); border:1px solid var(--border-glass); padding:8px 14px; font-size:14px;">الزرقاء</span>
+                            <span class="badge" style="background:var(--bg-secondary); border:1px solid var(--border-glass); padding:8px 14px; font-size:14px;">العقبة</span>
+                            <span class="badge" style="background:var(--bg-secondary); border:1px solid var(--border-glass); padding:8px 14px; font-size:14px;">السلط</span>
+                            <span class="badge" style="background:var(--bg-secondary); border:1px solid var(--border-glass); padding:8px 14px; font-size:14px;">الكرك</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>عمولة المنصة والتسعير</h3>
+                        <p>حدد نسبة عمولة المنصة التقديرية من أسعار تفصيل الطلبات</p>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <input type="number" id="commissionInput" value="15" min="0" max="100" class="search-input" style="width: 100px;" disabled>
+                            <span>%</span>
+                            <button class="btn btn-secondary" onclick="alert('هذا الخيار معطل مؤقتاً')" disabled>حفظ النسبة</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals Area -->
+    <!-- View Order Details & Measurements Modal -->
+    <div class="modal" id="orderDetailsModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('orderDetailsModal')">&times;</button>
+            <h2 class="modal-title">تفاصيل الطلب ومقاسات التفصيل</h2>
+
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <strong>رقم الطلب:</strong> <span id="viewOrderId" style="color: var(--accent-color); font-weight:700;"></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <strong>نوع الطلب:</strong> <span id="viewOrderType"></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <strong>اسم العميل:</strong> <span id="viewCustomerName"></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <strong>رقم الهاتف والمدينة:</strong> <span id="viewCustomerContact"></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <strong>الخياط المستلم:</strong> <span id="viewTailorName"></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <strong>الخدمة والسعر:</strong> <span id="viewServicePrice"></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <strong>موعد الحجز:</strong> <span id="viewBookingTime"></span>
+                </div>
+                <div style="display: flex; flex-direction:column; margin-bottom: 8px; border-top: 1px solid var(--border-glass); padding-top: 8px;">
+                    <strong>ملاحظات العميل:</strong>
+                    <p id="viewOrderNotes" style="font-size: 13px; color: var(--text-secondary); background: var(--bg-primary); padding: 10px; border-radius: 8px; margin-top: 5px; min-height: 40px;"></p>
+                </div>
+            </div>
+
+            <!-- Measurements Div (Show if custom order) -->
+            <div id="measurementsContainer" style="display:none; margin-bottom: 25px;">
+                <h3 style="font-size: 16px; margin-bottom: 12px;">📐 مقاسات التفصيل المسجلة (سم):</h3>
+                <div class="measurements-grid">
+                    <div class="measurement-item">
+                        <div class="measurement-label">الصدر (Chest)</div>
+                        <div class="measurement-val" id="mChest">-</div>
+                    </div>
+                    <div class="measurement-item">
+                        <div class="measurement-label">الخصر (Waist)</div>
+                        <div class="measurement-val" id="mWaist">-</div>
+                    </div>
+                    <div class="measurement-item">
+                        <div class="measurement-label">الأرداف (Hips)</div>
+                        <div class="measurement-val" id="mHips">-</div>
+                    </div>
+                    <div class="measurement-item">
+                        <div class="measurement-label">الكتف (Shoulder)</div>
+                        <div class="measurement-val" id="mShoulder">-</div>
+                    </div>
+                    <div class="measurement-item">
+                        <div class="measurement-label">الذراع (Arm)</div>
+                        <div class="measurement-val" id="mArm">-</div>
+                    </div>
+                    <div class="measurement-item">
+                        <div class="measurement-label">الطول الكامل</div>
+                        <div class="measurement-val" id="mLength">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="updateOrderStatusForm" asp-controller="Admin" asp-action="UpdateOrderStatus" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="orderId" id="updateOrderStatusOrderId">
+                <div style="display: flex; justify-content: space-between; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <label style="font-size:14px; font-weight:600;">تعديل الحالة:</label>
+                        <select name="newStatus" class="filter-select" id="updateOrderStatusSelect" style="padding: 6px 12px; background:var(--bg-primary); color:var(--text-primary); border:1px solid var(--border-glass);">
+                            <option value="pending">قيد المراجعة</option>
+                            <option value="in_progress">قيد التنفيذ</option>
+                            <option value="completed">مكتمل</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('orderDetailsModal')">إغلاق</button>
+                        <button type="submit" class="btn">تحديث الحالة</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast UI -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✨</span>
+        <span id="toastMessage">تم تنفيذ الإجراء بنجاح</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/js/AdminDashboard.js" asp-append-version="true"></script>
+</body>
+
+</html>

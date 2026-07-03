@@ -1,0 +1,182 @@
+﻿@{
+    ViewData["Title"] = "احجز موعد";
+    var tailors = ViewBag.Tailors as List<Graduation_Project.Models.Tailor> ?? new List<Graduation_Project.Models.Tailor>();
+    var selectedTailorId = ViewBag.SelectedTailorId as int?;
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1>احجز موعدك الآن</h1>
+        <p>اختر الخدمة المناسبة وحدد التاريخ والوقت المناسب ليتم تأكيد الحجز والتواصل معك مباشرة</p>
+    </div>
+</section>
+
+<section style="padding: 20px 0;">
+    <div class="container">
+        <div class="booking-layout">
+
+            <!-- Booking Form Card -->
+            <div class="card">
+                <h2 style="margin-bottom: 20px; border-bottom: 2px solid #fff2ec; padding-bottom: 10px; color:#b9573d;">بيانات الحجز</h2>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="error-message" style="display: block;">
+                        @Html.ValidationSummary(true)
+                    </div>
+                }
+
+                <form asp-controller="Order" asp-action="Booking" method="post" id="mainBookingForm">
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="tailorId">الخياط / الأتيليه</label>
+                            <select id="tailorId" name="tailorId" required onchange="updateTailorSummary()">
+                                <option value="">اختر خياطاً</option>
+                                @foreach (var tailor in tailors)
+                                {
+                                    <option value="@tailor.Id" selected="@(selectedTailorId == tailor.Id ? "selected" : null)" data-name="@tailor.Name" data-location="@tailor.City" data-rating="@(tailor.Rate ?? 5.0)">
+                                        @tailor.Name (📍 @tailor.City)
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="bookingDate">تاريخ الموعد</label>
+                            <input type="date" id="bookingDate" name="bookingDate" required onchange="updateDateSummary()">
+                        </div>
+
+                        <!-- Hidden fields to hold dynamic UI selections -->
+                        <input type="hidden" id="serviceType" name="serviceType" required>
+                        <input type="hidden" id="timeSlot" name="timeSlot" required>
+
+                        <div class="input-group full">
+                            <label style="font-weight:bold;">نوع الخدمة</label>
+                            <div class="services-grid">
+                                <div class="service-card" onclick="selectService('تفصيل فستان سهرة', 45, this)">
+                                    <h3>تفصيل فستان سهرة</h3>
+                                    <p>تفصيل فساتين مناسبات وأعراس بتصميم مخصص (من 45 د.أ)</p>
+                                </div>
+                                <div class="service-card" onclick="selectService('بدلة رجالية كاملة', 80, this)">
+                                    <h3>بدلة رجالية كاملة</h3>
+                                    <p>تفصيل بدلات رسمية ومناسبات قطعتين/ثلاث قطع (من 80 د.أ)</p>
+                                </div>
+                                <div class="service-card" onclick="selectService('تعديلات وإصلاحات مقاس', 20, this)">
+                                    <h3>تعديلات وإصلاحات</h3>
+                                    <p>تقصير، توسيع، وتعديل مقاسات الملابس والبدلات (من 20 د.أ)</p>
+                                </div>
+                                <div class="service-card" onclick="selectService('زي تراثي ومطرز', 65, this)">
+                                    <h3>زي تراثي ومطرز</h3>
+                                    <p>تفصيل أثواب أردنية تقليدية وتطاريز يدوية/آلية (من 65 د.أ)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group full">
+                            <label style="font-weight:bold;">الوقت المفضل للموعد</label>
+                            <div class="time-slots">
+                                <div class="time-slot" onclick="selectTime('10:00 AM', this)">10:00 AM</div>
+                                <div class="time-slot" onclick="selectTime('12:00 PM', this)">12:00 PM</div>
+                                <div class="time-slot" onclick="selectTime('02:00 PM', this)">02:00 PM</div>
+                                <div class="time-slot" onclick="selectTime('04:00 PM', this)">04:00 PM</div>
+                                <div class="time-slot" onclick="selectTime('06:00 PM', this)">06:00 PM</div>
+                            </div>
+                        </div>
+
+                        <div class="input-group full">
+                            <label for="comments">ملاحظات أو مواصفات إضافية</label>
+                            <textarea id="comments" name="comments" placeholder="اكتب هنا أي تفاصيل أو مقاسات خاصة أو طلبات تريد مناقشتها مع الخياط..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" style="font-family: inherit;">تأكيد إرسال الحجز</button>
+                </form>
+            </div>
+
+            <!-- Sidebar: Live Summary Panel -->
+            <aside class="booking-summary">
+                <div class="card" style="border: 2px solid #fff2ec;">
+                    <h2 class="section-title" style="margin-bottom: 20px; font-size:18px;">ملخص حجز الموعد</h2>
+
+                    <div class="tailor-card-small">
+                        <div class="placeholder-img" id="summaryLetter" style="width: 60px; height: 60px; font-size: 20px;">✂️</div>
+                        <div>
+                            <h3 id="summaryTailorName" style="font-size:16px;">غير محدد</h3>
+                            <p id="summaryTailorLocation" style="font-size:12px; color:#777;">اختاري الخياط</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>الخدمة:</span>
+                        <span id="summaryService" style="font-weight:bold; color:#d96b4c;">غير محدد</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>التاريخ:</span>
+                        <span id="summaryDate" style="font-weight:bold;">غير محدد</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>الوقت:</span>
+                        <span id="summaryTime" style="font-weight:bold;">غير محدد</span>
+                    </div>
+
+                    <div class="summary-item summary-total">
+                        <span>السعر المبدئي المتوقع:</span>
+                        <span id="summaryPrice" style="font-size:18px; color:#d96b4c;">0 د.أ</span>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function updateTailorSummary() {
+            var select = document.getElementById('tailorId');
+            var selectedOption = select.options[select.selectedIndex];
+
+            var name = selectedOption.dataset.name || "غير محدد";
+            var location = selectedOption.dataset.location || "اختاري الخياط";
+
+            document.getElementById('summaryTailorName').innerText = name;
+            document.getElementById('summaryTailorLocation').innerText = location;
+            document.getElementById('summaryLetter').innerText = name.charAt(0) || "✂️";
+        }
+
+        function selectService(serviceName, basePrice, cardElement) {
+            document.querySelectorAll('.service-card').forEach(function(card) {
+                card.classList.remove('active');
+            });
+            cardElement.classList.add('active');
+
+            document.getElementById('serviceType').value = serviceName;
+            document.getElementById('summaryService').innerText = serviceName;
+            document.getElementById('summaryPrice').innerText = basePrice + " د.أ";
+        }
+
+        function selectTime(time, slotElement) {
+            document.querySelectorAll('.time-slot').forEach(function(slot) {
+                slot.classList.remove('active');
+            });
+            slotElement.classList.add('active');
+
+            document.getElementById('timeSlot').value = time;
+            document.getElementById('summaryTime').innerText = time;
+        }
+
+        function updateDateSummary() {
+            var dateInput = document.getElementById('bookingDate').value;
+            document.getElementById('summaryDate').innerText = dateInput || "غير محدد";
+        }
+
+        // Run updates initially on load (e.g. if tailorId was pre-selected)
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('tailorId').value !== "") {
+                updateTailorSummary();
+            }
+        });
+    </script>
+}

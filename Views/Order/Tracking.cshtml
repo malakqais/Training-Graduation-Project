@@ -1,0 +1,97 @@
+﻿@model Graduation_Project.Models.Order
+@{
+    ViewData["Title"] = "تتبع طلبي";
+    var searchError = ViewBag.SearchError as string;
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1>تتبع طلبي</h1>
+        <p>تابع حالة تفصيل وتوصيل طلبك خطوة بخطوة من القبول وحتى تسليم الملابس لباب منزلك</p>
+    </div>
+</section>
+
+<section style="padding: 20px 0;">
+    <div class="container">
+        
+        <!-- Search Bar -->
+        <div class="card" style="max-width:760px; margin: 0 auto 35px; padding:20px;">
+            <form asp-controller="Order" asp-action="Tracking" method="get" style="display:flex; gap:10px; flex-wrap:wrap;">
+                <input type="text" id="orderNumber" name="orderNumber" required placeholder="أدخل رقم طلبك (مثال: TH-123456)" style="flex:1; padding:13px 18px; border-radius:30px; border:1px solid #ead6cc; outline:none; font-size:15px;">
+                <button type="submit" class="btn-main" style="border-radius:30px; padding:13px 30px;">بحث</button>
+            </form>
+        </div>
+
+        @if (searchError != null)
+        {
+            <div class="error-message" style="max-width:760px; margin:auto; display:block;">
+                @searchError
+            </div>
+        }
+
+        <!-- Tracking Results Card -->
+        @if (Model != null)
+        {
+            var stepNum = Model.Status switch {
+                "pending" => 1,
+                "in_progress" => 3,
+                "completed" => 5,
+                _ => 1
+            };
+
+            <div class="card" style="max-width:760px; margin:auto;">
+                <div class="order-top">
+                    <div>
+                        <h3 style="color:#d96b4c; margin-bottom: 6px;">طلب تفصيل مخصص #@Model.OrderNumber</h3>
+                        <p style="font-size: 13px; color:#555;">الخياط: <strong>@(Model.Tailor?.Name ?? "غير محدد")</strong></p>
+                        <p style="font-size: 13px; color:#555;">المحافظة: @Model.City</p>
+                    </div>
+                    <span class="status" style="background:#fff2ec; color:#b9573d; padding:8px 16px; border-radius:20px; font-weight:bold; font-size:14px;">
+                        @(Model.Status switch {
+                            "pending" => "تم إرسال الطلب (بانتظار موافقة الخياط)",
+                            "in_progress" => "قيد التنفيذ والتفصيل",
+                            "completed" => "مكتمل وجاهز للاستلام والتوصيل",
+                            "cancelled" => "تم إلغاء الطلب",
+                            _ => Model.Status
+                        })
+                    </span>
+                </div>
+                
+                <div style="margin: 18px 0; padding: 15px 0; border-top: 1px solid #fcf2ec; border-bottom: 1px solid #fcf2ec; font-size:14px; color:#444;">
+                    <p style="margin-bottom:6px;"><strong>نوع الملبس:</strong> @(Model.Type == "custom" ? "تفصيل مخصص" : "حجز موعد للقياس")</p>
+                    <p style="margin-bottom:6px;"><strong>تاريخ وموعد التسليم المتوقع:</strong> @Model.Date @Model.Time</p>
+                    <p style="margin-top: 8px; font-weight: bold; color: #d96b4c; font-size:16px;">المبلغ الإجمالي: @Model.Price JOD</p>
+                </div>
+
+                @if (Model.Status != "cancelled")
+                {
+                    <h4 style="margin-bottom:12px; font-size:14px; color:#555;">مرحلة تقدم الطلب:</h4>
+                    <div class="steps">
+                        <div class="step @(stepNum >= 1 ? "done" : "")" title="تم إرسال الطلب"></div>
+                        <div class="step @(stepNum >= 2 ? "done" : "")" title="تم قبول الطلب"></div>
+                        <div class="step @(stepNum >= 3 ? "done" : "")" title="قيد التفصيل"></div>
+                        <div class="step @(stepNum >= 4 ? "done" : "")" title="جاهز للاستلام"></div>
+                        <div class="step @(stepNum >= 5 ? "done" : "")" title="تم التسليم"></div>
+                    </div>
+                    
+                    <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:11px; color:#777;">
+                        <span>تم الطلب</span>
+                        <span>مقبول</span>
+                        <span>قيد التفصيل</span>
+                        <span>جاهز للشحن</span>
+                        <span>تم التسليم</span>
+                    </div>
+                }
+            </div>
+        }
+        else if (searchError == null)
+        {
+            <div style="text-align: center; padding: 50px 0; max-width:760px; margin:auto; background:white; border-radius:20px; border:1px solid #f0dfd7;">
+                <div style="font-size: 50px; margin-bottom:10px;">📦</div>
+                <h3>تتبع طلبك الآن</h3>
+                <p style="color:#666; margin-top:8px;">أدخل رقم الطلب المكون من حروف وأرقام (مثل TH-123456) في الحقل أعلاه لبدء التتبع الفوري.</p>
+            </div>
+        }
+
+    </div>
+</section>

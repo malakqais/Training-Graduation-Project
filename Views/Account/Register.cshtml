@@ -1,0 +1,92 @@
+@model Graduation_Project.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "إنشاء حساب";
+    ViewBag.HideNavbar = true;
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1>إنشاء حساب</h1>
+        <p>اختر نوع حسابك وابدأ رحلتك المميزة مع تيلورهب</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="card" style="max-width:720px; margin:auto">
+
+
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="error-message" style="display: block;">
+                    @Html.ValidationSummary(false, "", new { @style = "list-style-type: none; padding: 0;" })
+                </div>
+            }
+
+            <form asp-controller="Account" asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="Role">نوع الحساب</label>
+                        <select id="Role" name="Role" onchange="toggleTailorFields()">
+                            <option value="customer">عميل (مشتري)</option>
+                            <option value="tailor">خياط (مزود خدمة)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="FullName">الاسم الكامل</label>
+                        <input type="text" id="FullName" name="FullName" required placeholder="مثال: أحمد محمد">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Phone">رقم الهاتف</label>
+                        <input type="text" id="Phone" name="Phone" required placeholder="مثال: 0790123456">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Email">البريد الإلكتروني</label>
+                        <input type="email" id="Email" name="Email" required placeholder="example@domain.com">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Password">كلمة المرور</label>
+                        <div class="password-container">
+                            <input type="password" id="Password" name="Password" required style="width: 100%;" placeholder="أدخل كلمة مرور قوية">
+                            <span class="toggle-password" id="togglePassword">👁️</span>
+                        </div>
+                    </div>
+
+                    <!-- Tailor specific fields (visible only when 'tailor' is selected) -->
+                    <div class="input-group tailor-field" style="display: none;">
+                        <label for="City">المدينة / المحافظة</label>
+                        <input type="text" id="City" name="City" placeholder="مثال: عمان، إربد، الزرقاء">
+                    </div>
+
+                    <div class="input-group tailor-field" style="display: none;">
+                        <label for="BusinessName">اسم المشغل / الاسم التجاري</label>
+                        <input type="text" id="BusinessName" name="BusinessName" placeholder="مثال: مشغل الأناقة للخياطة">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-main" style="width:100%; margin-top:24px">إنشاء الحساب</button>
+
+                <p style="margin-top:15px; text-align:center">
+                    لديك حساب بالفعل؟
+                    <a asp-controller="Account" asp-action="Login" style="color:#d96b4c; font-weight:bold;">تسجيل الدخول</a>
+                </p>
+            </form>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a asp-controller="Home" asp-action="Index" style="color: #666; text-decoration: none;">
+                <span style="margin-left: 5px;">🏠</span> العودة للموقع
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/Register.js"></script>
+}

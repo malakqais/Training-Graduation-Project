@@ -1,0 +1,182 @@
+@model List<Graduation_Project.Models.Tailor>
+@{
+    ViewData["Title"] = "الرئيسية";
+    ViewBag.FluidLayout = true;
+}
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-badge">منصة الخياطين الاولى في الاردن</span>
+            <h1>اكتشف أمهر <span>الخياطين</span><br>في مدينتك</h1>
+            <p>
+                تيلورهب يربطك بأفضل الخياطين الموثوقين بضغطة زر من فساتين الأعراس إلى البدلات الراقية والتصاميم المخصصة
+            </p>
+
+            <!-- نموذج البحث البرمجي الموجه للمتحكم مباشرة -->
+            <form class="search-box" asp-controller="Tailor" asp-action="Index" method="get">
+                <input type="text" name="search" placeholder="ابحث عن خياط، خدمة أو مدينة...">
+                <button type="submit">بحث</button>
+            </form>
+
+            <div class="hero-tags">
+                <a asp-controller="Tailor" asp-action="Index" asp-route-service="فساتين"><span>تفصيل فساتين</span></a>
+                <a asp-controller="Tailor" asp-action="Index" asp-route-service="بدلات"><span>بدلات رجالية</span></a>
+                <a asp-controller="Tailor" asp-action="Index" asp-route-service="تعديلات"><span>تعديلات وإصلاحات</span></a>
+                <a asp-controller="Tailor" asp-action="Index" asp-route-service="تصاميم"><span>تصاميم مخصصة</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- قسم الإحصائيات الديناميكي المتصل بقاعدة البيانات -->
+<div class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h2>@ViewBag.TailorsCount+</h2>
+                <p>خياط موثوق</p>
+            </div>
+            <div class="stat-box">
+                <h2>@ViewBag.OrdersCount+</h2>
+                <p>طلب منجز</p>
+            </div>
+            <div class="stat-box">
+                <h2>@ViewBag.CitiesCount</h2>
+                <p>مدينة</p>
+            </div>
+            <div class="stat-box">
+                <h2>@ViewBag.AverageRating</h2>
+                <p>تقييم المنصة</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- قسم الخياطين الأكثر تميزاً -->
+<section>
+    <div class="container">
+        <div class="section-title">
+            <h2>الأكثر تميزاً</h2>
+            <p>اختيارات منتقاة من أفضل الخياطين على المنصة</p>
+        </div>
+
+        <div class="tailors-grid">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var tailor in Model)
+                {
+                    <div class="tailor-card">
+                        <div class="tailor-img">
+                            <img src="@tailor.Avatar" alt="@tailor.Name" onerror="this.src='/pics/default-tailor.png'">
+                        </div>
+                        <div class="tailor-content">
+                            <h3>@tailor.Name</h3>
+                            <p style="color:#d96b4c; font-size:13px; margin: 4px 0;">📍 @tailor.City</p>
+                            <p class="tailor-info" style="font-size:14px; color:#555; height: 42px; overflow: hidden; text-overflow: ellipsis;">
+                                @tailor.Bio
+                            </p>
+                            <div class="tailor-info">
+                                <span class="price">⭐ @(tailor.Rate ?? 5.0)</span>
+                                <span>يبدأ من: @tailor.Price د.أ</span>
+                            </div>
+                            <a asp-controller="Tailor" asp-action="Details" asp-route-id="@tailor.Id" class="card-btn">عرض الملف الشخصي</a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #888;">
+                    لا يوجد خياطين متاحين حالياً.
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- الخدمات -->
+<section class="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>خدماتنا</h2>
+            <p>كل ما تحتاجه من خدمات تفصيل في مكان واحد</p>
+        </div>
+        <div class="services-grid">
+            <a asp-controller="Tailor" asp-action="Index" asp-route-service="فساتين" class="service-box" style="text-decoration:none; color:inherit;">
+                <h3>تفصيل فساتين</h3>
+            </a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-service="بدلات" class="service-box" style="text-decoration:none; color:inherit;">
+                <h3>بدلات رجالية</h3>
+            </a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-service="تعديلات" class="service-box" style="text-decoration:none; color:inherit;">
+                <h3>تعديلات وإصلاحات</h3>
+            </a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-service="تصاميم" class="service-box" style="text-decoration:none; color:inherit;">
+                <h3>تصاميم مخصصة</h3>
+            </a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-service="تقليدية" class="service-box" style="text-decoration:none; color:inherit;">
+                <h3>ملابس تقليدية</h3>
+            </a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-service="أطفال" class="service-box" style="text-decoration:none; color:inherit;">
+                <h3>ملابس أطفال</h3>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- كيف تعمل المنصة -->
+<section>
+    <div class="container">
+        <div class="section-title">
+            <h2>كيف تعمل المنصة</h2>
+            <p>ثلاث خطوات بسيطة للحصول على ملابس مفصلة بأناقة</p>
+        </div>
+        <div class="steps-grid">
+            <div class="card step-card">
+                <div class="step-number">1</div>
+                <h3>ابحث واختر</h3>
+                <p>تصفح الخياطين وشاهد أعمالهم وقارن الأسعار والتقييمات</p>
+            </div>
+            <div class="card step-card">
+                <div class="step-number">2</div>
+                <h3>اطلب التصميم</h3>
+                <p>ارفع تصميمك وأرسل مقاساتك أو احجز موعداً في الأتيليه</p>
+            </div>
+            <div class="card step-card">
+                <div class="step-number">3</div>
+                <h3>استلم وقيّم</h3>
+                <p>تابع طلبك خطوة بخطوة ثم استلم قطعتك واترك تقييمك</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- تصفح حسب المحافظات الأردنية -->
+<section>
+    <div class="container">
+        <div class="section-title">
+            <h2>تصفح حسب المدينة</h2>
+            <p>خياطون موثوقون في جميع محافظات المملكة</p>
+        </div>
+        <div class="cities-list">
+            <a asp-controller="Tailor" asp-action="Index" asp-route-city="عمان" class="city-btn">عمان</a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-city="إربد" class="city-btn">إربد</a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-city="الزرقاء" class="city-btn">الزرقاء</a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-city="السلط" class="city-btn">السلط</a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-city="مادبا" class="city-btn">مادبا</a>
+            <a asp-controller="Tailor" asp-action="Index" asp-route-city="الكرك" class="city-btn">الكرك</a>
+        </div>
+    </div>
+</section>
+
+<!-- الانضمام كخياط -->
+<section>
+    <div class="container">
+        <div class="join-box">
+            <h2>هل أنت خياط محترف؟</h2>
+            <p>انضم إلى تيلورهب اليوم ووسع قاعدة عملائك مع آلاف الزبائن</p>
+            <a asp-controller="Account" asp-action="Register" asp-route-role="tailor" class="btn-light">انضم كخياط الآن</a>
+        </div>
+    </div>
+</section>

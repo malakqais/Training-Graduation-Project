@@ -1,0 +1,163 @@
+﻿@model List<Graduation_Project.Models.ReadyMadeItem>
+@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "خزانة القطع الجاهزة";
+}
+
+<!-- Link Page Specific CSS -->
+<link rel="stylesheet" href="~/css/ProductIndex.css" asp-append-version="true" />
+
+<section class="page-header">
+    <div class="container">
+        <h1>خزانة القطع الجاهزة</h1>
+        <p>تصفح واشترِ أرقى التصاميم المنفذة والجاهزة للتسليم الفوري من خياطي وأتيليهات تيلورهب</p>
+    </div>
+</section>
+
+<section class="container" style="padding: 20px 0;">
+
+    <!-- Filter Bar -->
+    <div class="shop-controls">
+        <div class="search-box">
+            <input type="text" id="shopSearchInput" placeholder="ابحثي عن قطعة جاهزة أو اسم الأتيليه..." onkeyup="filterShop()">
+        </div>
+        <div class="filter-group">
+            <select class="select-filter" id="shopCategoryFilter" onchange="filterShop()">
+                <option value="all">كافة التصنيفات</option>
+                <option value="فساتين">فساتين</option>
+                <option value="بدلات">بدلات</option>
+                <option value="عبايات">عبايات</option>
+                <option value="ملابس تراثية">أزياء تراثية</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+        @if (Model == null || Model.Count == 0)
+        {
+            <p style="grid-column: 1/-1; text-align: center; color: #777; padding: 50px 0;">لا توجد قطع جاهزة متوفرة مطابقة للبحث حالياً.</p>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="product-card" data-category="@item.Category" data-title="@item.Title" data-tailor="@(item.Tailor?.Name ?? "")" onclick="openDetails('@item.Id', '@item.Title', '@item.ImageUrl', '@item.Description', '@item.Price', '@(item.Tailor?.Name ?? "تيلورهب")', '@item.AvailableSizes')">
+                    <div class="product-image-container">
+                        <span class="category-badge">@item.Category</span>
+                        @(string.IsNullOrEmpty(item.ImageUrl) ? "👗" : item.ImageUrl)
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" title="@item.Title">@item.Title</h3>
+                        <div class="product-tailor">📍 @(item.Tailor?.Name ?? "تيلورهب")</div>
+                        <div class="product-sizes">
+                            @{
+                                var sizes = new string[0];
+                                if (!string.IsNullOrEmpty(item.AvailableSizes))
+                                {
+                                    if (item.AvailableSizes.StartsWith("[") && item.AvailableSizes.EndsWith("]"))
+                                    {
+                                        sizes = item.AvailableSizes.Replace("[", "").Replace("]", "").Replace("\"", "").Split(',').Select(s => s.Trim()).ToArray();
+                                    }
+                                    else
+                                    {
+                                        sizes = item.AvailableSizes.Split(',').Select(s => s.Trim()).ToArray();
+                                    }
+                                }
+                            }
+                            @if (sizes.Length == 0 || (sizes.Length == 1 && string.IsNullOrEmpty(sizes[0])))
+                            {
+                                <span class="size-tag">مقاس موحد</span>
+                            }
+                            else
+                            {
+                                @foreach (var size in sizes.Where(s => !string.IsNullOrEmpty(s)))
+                                {
+                                    <span class="size-tag">@size</span>
+                                }
+                            }
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">@item.Price د.أ</span>
+                            <button type="button" class="view-btn">شراء الآن</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+<!-- Product Details Modal -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <button type="button" class="modal-close" onclick="closeModal('productModal')">×</button>
+        <div class="modal-left" id="modalImage">👗</div>
+        <div class="modal-right">
+            <div class="modal-info">
+                <h2 id="modalTitle">اسم المنتج</h2>
+                <div class="modal-tailor" id="modalTailor">📍 <span>اسم الخياط</span></div>
+                <p class="modal-desc" id="modalDesc">وصف وتفاصيل المنتج...</p>
+
+                <div class="size-picker">
+                    <h4>المقاسات المتاحة:</h4>
+                    <div class="size-options" id="modalSizes"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <span class="modal-price" id="modalPrice">0 د.أ</span>
+                <button type="button" class="checkout-btn" onclick="openCheckout()">شراء القطعة</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal">
+    <div class="checkout-modal-content">
+        <button type="button" class="modal-close" onclick="closeModal('checkoutModal')">×</button>
+        <h2>تأكيد طلب الشراء</h2>
+
+        <form id="purchaseForm" asp-controller="Product" asp-action="Purchase" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="productId" id="checkoutProductIdInput">
+            <input type="hidden" name="address" id="checkoutSelectedSizeInput">
+
+            <div class="form-group">
+                <label>اسم المستلم</label>
+                <input type="text" name="fullName" required placeholder="أدخل اسمك الكامل" value="@Context.Session.GetString("UserName")">
+            </div>
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="text" name="phone" required placeholder="079xxxxxxx" value="@(Context.Session.GetString("UserPhone") ?? "")">
+            </div>
+            <div class="form-group">
+                <label>المدينة</label>
+                <select name="city" required class="select-filter" style="width: 100%; height: 48px;">
+                    <option value="عمان">عمان</option>
+                    <option value="إربد">إربد</option>
+                    <option value="الزرقاء">الزرقاء</option>
+                    <option value="العقبة">العقبة</option>
+                    <option value="السلط">السلط</option>
+                    <option value="الكرك">الكرك</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>عنوان التوصيل بالتفصيل</label>
+                <input type="text" name="address" required placeholder="المحافظة، اسم الشارع، رقم البناية، المعالم القريبة">
+            </div>
+
+            <div style="background:#fffaf6; padding:15px; border-radius:12px; margin: 15px 0; border:1px solid #f0dfd7; font-size:14px; color:#555;">
+                <p>المنتج: <strong id="checkoutProductTitle">فستان</strong></p>
+                <p>إجمالي السعر (شامل التوصيل): <strong id="checkoutPriceText" style="color:#d96b4c; font-size: 16px;">0 د.أ</strong></p>
+            </div>
+
+            <button type="submit" class="form-submit-btn">تأكيد وتوصيل الطلب</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/ProductIndex.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,111 @@
+﻿@model Graduation_Project.Models.User
+@{
+    ViewData["Title"] = "حسابي | تيلورهب";
+    var orders = ViewBag.Orders as List<Graduation_Project.Models.Order> ?? new List<Graduation_Project.Models.Order>();
+}
+
+@section Scripts {
+    <script src="~/js/MyAccount.js" asp-append-version="true"></script>
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1>حسابي</h1>
+        <p>ادارة بياناتك وطلباتك ومواعيدك بسهولة</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="account-layout">
+            <aside class="card">
+                <div class="profile-box">
+                    <div class="placeholder-img avatar">
+                        @(string.IsNullOrEmpty(Model.FullName) ? "ح" : Model.FullName.Substring(0, 1))
+                    </div>
+                    <h3 id="userNamePreview">@Model.FullName</h3>
+                    <p>عميلة منذ 2026</p>
+                </div>
+                <div class="sidebar-links">
+                    <a class="active" asp-controller="Account" asp-action="MyAccount">المعلومات الشخصية</a>
+                    <a asp-controller="Order" asp-action="Tracking">طلباتي</a>
+                    <a asp-controller="Order" asp-action="Favorites">المفضلة</a>
+                    <a href="javascript:void(0)" onclick="document.getElementById('logoutForm').submit()">تسجيل الخروج</a>
+                </div>
+                <form id="logoutForm" asp-controller="Account" asp-action="Logout" method="post" style="display:none;">
+                    @Html.AntiForgeryToken()
+                </form>
+            </aside>
+            <div class="card">
+                <h2 class="section-title">تعديل المعلومات الشخصية</h2>
+                <form asp-controller="Account" asp-action="UpdateProfile" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="fullName">الاسم الكامل</label>
+                            <input type="text" id="fullName" name="fullName" value="@Model.FullName" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="email">البريد الالكتروني</label>
+                            <input type="email" id="email" value="@Model.Email" readonly style="background: #fdfaf9; color: #777; cursor: not-allowed;">
+                        </div>
+                        <div class="input-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="text" id="phone" name="phone" value="@Model.Phone" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="city">المدينة</label>
+                            <input type="text" id="city" name="city" value="@Model.City" required>
+                        </div>
+                        <div class="input-group full">
+                            <label for="bio">نبذة شخصية</label>
+                            <textarea id="bio" name="bio">@Model.Bio</textarea>
+                        </div>
+                        
+                        <!-- Password Fields Section -->
+                        <div class="input-group full">
+                            <hr style="border: 0; border-top: 1px solid #f0dfd7; margin: 15px 0 5px 0;">
+                            <h4 style="color: #b9573d; font-size: 15px; margin-bottom: 5px;">تغيير كلمة المرور (اختياري)</h4>
+                        </div>
+                        <div class="input-group">
+                            <label for="currentPassword">كلمة المرور الحالية</label>
+                            <input type="password" id="currentPassword" name="currentPassword" placeholder="اكتبها فقط لتعديل كلمة المرور">
+                        </div>
+                        <div class="input-group">
+                            <label for="newPassword">كلمة المرور الجديدة</label>
+                            <input type="password" id="newPassword" name="newPassword" placeholder="أدخل كلمة المرور الجديدة">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-main" style="margin-top:25px">حفظ التعديلات</button>
+                </form>
+                
+                <h3 style="margin-top: 40px; margin-bottom: 15px; border-bottom: 1px solid #f0dfd7; padding-bottom: 10px; font-size: 18px; color: #222;">طلباتي وحجوزاتي الأخيرة</h3>
+                <div class="orders-grid" id="recentOrders">
+                    @if (orders.Any())
+                    {
+                        @foreach (var order in orders)
+                        {
+                            <div class="order-card">
+                                <h4>@(order.Type == "custom" ? "تصميم مخصص" : "حجز موعد")</h4>
+                                <p>@(order.Tailor?.Name ?? "خياط")</p>
+                                <span class="status @(order.Status?.Replace("_", "-"))">
+                                    @(order.Status switch {
+                                        "pending" => "بانتظار الموافقة",
+                                        "in_progress" => "قيد التنفيذ",
+                                        "completed" => "مكتمل",
+                                        "cancelled" => "ملغي",
+                                        _ => order.Status
+                                    })
+                                </span>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p style="grid-column:1/-1; text-align:center; color:#888;">لا يوجد طلبات سابقة</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

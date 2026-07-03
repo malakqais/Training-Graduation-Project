@@ -1,0 +1,98 @@
+﻿@model Graduation_Project.Models.User
+@{
+    ViewData["Title"] = "تعديل المعلومات الشخصية | تيلورهب";
+}
+
+@section Scripts {
+    <script src="~/js/UpdateProfile.js" asp-append-version="true"></script>
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1>حسابي</h1>
+        <p>إدارة بياناتك وطلباتك ومواعيدك المفضلين بكل سهولة</p>
+    </div>
+</section>
+
+<section style="padding: 0 0 60px 0;">
+    <div class="container">
+        <div class="account-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="card">
+                <div class="profile-box">
+                    <div class="avatar">
+                        @(string.IsNullOrEmpty(Model.FullName) ? "ح" : Model.FullName.Substring(0, 1))
+                    </div>
+                    <h3>@Model.FullName</h3>
+                    <p>عميل منذ 2026</p>
+                </div>
+                <div class="sidebar-links">
+                    <a asp-controller="Account" asp-action="MyAccount">لوحة التحكم</a>
+                    <a asp-controller="Account" asp-action="UpdateProfile" class="active">المعلومات الشخصية</a>
+                    <a href="javascript:void(0)" onclick="document.getElementById('sidebarLogoutForm').submit()">تسجيل الخروج</a>
+                </div>
+                <form id="sidebarLogoutForm" asp-controller="Account" asp-action="Logout" method="post" style="display:none;">
+                    @Html.AntiForgeryToken()
+                </form>
+            </aside>
+
+            <!-- Update Profile Form Content -->
+            <div class="card">
+                <h2 style="font-size: 24px; color: #b9573d; margin-bottom: 20px; border-bottom: 2px solid #fff2ec; padding-bottom: 10px;">تعديل المعلومات الشخصية</h2>
+
+                <form asp-controller="Account" asp-action="UpdateProfile" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="fullName">الاسم الكامل</label>
+                            <input type="text" id="fullName" name="fullName" value="@Model.FullName" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="email">البريد الإلكتروني (لا يمكن تغييره)</label>
+                            <input type="email" id="email" value="@Model.Email" readonly style="background: #fdfaf9; color: #777; cursor: not-allowed; border-color: #ead6cc;">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="text" id="phone" name="phone" value="@Model.Phone" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="city">المدينة</label>
+                            <input type="text" id="city" name="city" value="@Model.City" required>
+                        </div>
+
+                        <div class="input-group full">
+                            <label for="bio">نبذة شخصية</label>
+                            <textarea id="bio" name="bio" placeholder="اكتب نبذة قصيرة عن نفسك...">@Model.Bio</textarea>
+                        </div>
+
+                        <!-- Password Fields Section -->
+                        <div class="input-group full">
+                            <hr style="border: 0; border-top: 1px solid #f0dfd7; margin: 15px 0 5px 0;">
+                            <h4 style="color: #b9573d; font-size: 16px; margin-bottom: 5px;">تغيير كلمة المرور (اختياري)</h4>
+                            <p style="font-size: 12px; color: #666; margin: 0 0 10px 0;">إذا كنت لا ترغب في تغيير كلمة المرور، اترك الحقول التالية فارغة.</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="currentPassword">كلمة المرور الحالية</label>
+                            <input type="password" id="currentPassword" name="currentPassword" placeholder="أدخل كلمة المرور الحالية للتحقق">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="newPassword">كلمة المرور الجديدة</label>
+                            <input type="password" id="newPassword" name="newPassword" placeholder="أدخل كلمة المرور الجديدة">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 25px; display: flex; gap: 15px;">
+                        <button type="submit" class="btn-main">حفظ التعديلات</button>
+                        <a asp-controller="Account" asp-action="MyAccount" class="btn-light" style="padding: 12px 24px; border-radius: 12px;">إلغاء</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

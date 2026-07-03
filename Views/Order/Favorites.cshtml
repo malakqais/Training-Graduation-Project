@@ -1,0 +1,61 @@
+﻿@model List<Graduation_Project.Models.Favorite>
+@{
+    ViewData["Title"] = "المفضلة";
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1>الخياطون المفضلون</h1>
+        <p>الخياطون والأتيليهات الذين قمت بحفظهم للرجوع إليهم وحجز مواعيدك معهم بسهولة</p>
+    </div>
+</section>
+
+<section style="padding: 20px 0;">
+    <div class="container">
+        <div class="tailors-grid">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var fav in Model)
+                {
+                    @if (fav.Tailor != null)
+                    {
+                        <div class="tailor-card" id="fav-card-@fav.TailorId">
+                            <div class="tailor-img">
+                                <img src="@fav.Tailor.Avatar" alt="@fav.Tailor.Name" onerror="this.src='/pics/default-tailor.png'">
+                                <a href="/Order/ToggleFavorite?tailorId=@fav.TailorId" class="heart" style="text-decoration:none;">❤️</a>
+                            </div>
+                            <div class="tailor-content">
+                                <h3>@fav.Tailor.Name</h3>
+                                <p style="color:#d96b4c; font-size:13px; margin: 4px 0;">📍 @fav.Tailor.City</p>
+                                <p style="font-size:13px; color:#666; height: 38px; overflow:hidden; text-overflow:ellipsis; margin-bottom:10px;">
+                                    @fav.Tailor.Bio
+                                </p>
+
+                                <div class="tailor-info">
+                                    <span class="price">⭐ @(fav.Tailor.Rate ?? 5.0)</span>
+                                    <span>يبدأ من: @fav.Tailor.Price JOD</span>
+                                </div>
+
+                                <div style="display:flex; gap:10px; margin-top:12px;">
+                                    <a asp-controller="Tailor" asp-action="Details" asp-route-id="@fav.TailorId" class="card-btn" style="flex:1; margin-top:0; text-align:center;">التفاصيل</a>
+                                    <a asp-controller="Order" asp-action="Booking" asp-route-tailorId="@fav.TailorId" class="btn-main" style="flex:1.2; padding: 10px 0; font-size:14px; border-radius:12px;">احجز الآن</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            }
+            else
+            {
+                <div style="grid-column: 1/-1; text-align: center; padding: 80px 0; background: white; border-radius: 20px; border: 1px solid var(--border-color);">
+                    <div style="font-size: 50px; margin-bottom:10px;">❤️</div>
+                    <h3>مفضلتك فارغة حالياً</h3>
+                    <p style="color:#666; margin-top:8px;">اضغط على أيقونة القلب في بطاقة أي خياط لإضافته إلى قائمتك المفضلة هنا.</p>
+                    <div style="margin-top:20px;">
+                        <a asp-controller="Tailor" asp-action="Index" class="btn-main">تصفح الخياطين الآن</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

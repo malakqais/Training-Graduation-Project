@@ -1,0 +1,116 @@
+@model Graduation_Project.Models.Tailor
+@{
+    ViewData["Title"] = "إعدادات الملف الشخصي";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] | تيلورهب</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/TailorDashboard.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="logo-box">✂</span>
+                <span>تيلورهب</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a asp-controller="Tailor" asp-action="Dashboard" class="sidebar-link">
+                        <span class="icon">📊</span>
+                        <span>لوحة الإحصائيات</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Tailor" asp-action="Orders" class="sidebar-link">
+                        <span class="icon">✂️</span>
+                        <span>الطلبات والمواعيد</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Tailor" asp-action="Settings" class="sidebar-link active">
+                        <span class="icon">⚙️</span>
+                        <span>إعدادات الملف الشخصي</span>
+                    </a>
+                </li>
+                <li class="divider"></li>
+
+                <li>
+                    <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
+                        <button type="submit" class="sidebar-link logout-btn" style="background:none; border:none; width:100%; text-align:right; font-family:inherit; cursor:pointer;">
+                            <span class="icon">🚪</span>
+                            <span>تسجيل الخروج</span>
+                        </button>
+                    </form>
+                </li>
+                <li style="margin-top:20px; text-align:center;">
+                    <span style="font-size:11px; color:#888;">هل تواجه مشكلة؟ <a asp-controller="Home" asp-action="Contact" style="color:#d96b4c; text-decoration:underline;">تواصل معنا</a></span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="container">
+                <div class="card">
+                    <h2 style="margin-bottom: 20px; border-bottom: 2px solid #fff2ec; padding-bottom: 10px;">إعدادات الملف الشخصي (الخياط)</h2>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="success-message" style="display: block;">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    <form asp-controller="Tailor" asp-action="Settings" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="BusinessName">اسم الأتيليه / الاسم التجاري</label>
+                                <input type="text" id="BusinessName" name="BusinessName" value="@Model.Name" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Location">المدينة / المحافظة</label>
+                                <input type="text" id="Location" name="Location" value="@Model.City" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Specialties">الخدمات الأساسية والتخصصات (مفصولة بفواصل)</label>
+                                <input type="text" id="Specialties" name="Specialties" value="@Model.Service" placeholder="مثال: فساتين أعراس, بدلات رجالية, تعديلات">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="Price">سعر الخدمة المبدئي (د.أ)</label>
+                                <input type="number" id="Price" name="Price" value="@Model.Price" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="ProfilePicture">تحميل الصورة الشخصية / الشعار</label>
+                                <input type="file" id="ProfilePicture" name="ProfilePicture" accept="image/*">
+                                <small style="color:#666; font-size:12px; margin-top:5px;">اترك هذا الحقل فارغاً إذا لم ترغب بتغيير صورتك الحالية.</small>
+                            </div>
+
+                            <div class="input-group full">
+                                <label for="Bio">النبذة التعريفية</label>
+                                <textarea id="Bio" name="Bio" placeholder="اكتب تفاصيل عن خبرتك وتاريخ أعمالك لجذب العملاء..." required>@Model.Bio</textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-main" style="margin-top: 20px;">حفظ التعديلات</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+@model List<Graduation_Project.Models.Order>
+@{
+    ViewData["Title"] = "الطلبات والمواعيد";
+    Layout = null;
+    var statusFilter = ViewBag.StatusFilter as string;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] | تيلورهب</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/TailorDashboard.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="logo-box">✂</span>
+                <span>تيلورهب</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <a asp-controller="Tailor" asp-action="Dashboard" class="sidebar-link">
+                        <span class="icon">📊</span>
+                        <span>لوحة الإحصائيات</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Tailor" asp-action="Orders" class="sidebar-link active">
+                        <span class="icon">✂️</span>
+                        <span>الطلبات والمواعيد</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Tailor" asp-action="Settings" class="sidebar-link">
+                        <span class="icon">⚙️</span>
+                        <span>إعدادات الملف الشخصي</span>
+                    </a>
+                </li>
+                <li class="divider"></li>
+
+                <li>
+                    <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
+                        <button type="submit" class="sidebar-link logout-btn" style="background:none; border:none; width:100%; text-align:right; font-family:inherit; cursor:pointer;">
+                            <span class="icon">🚪</span>
+                            <span>تسجيل الخروج</span>
+                        </button>
+                    </form>
+                </li>
+                <li style="margin-top:20px; text-align:center;">
+                    <span style="font-size:11px; color:#888;">هل تواجه مشكلة؟ <a asp-controller="Home" asp-action="Contact" style="color:#d96b4c; text-decoration:underline;">تواصل معنا</a></span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="container">
+                <div style="margin-bottom: 25px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;">
+                    <div>
+                        <h2>إدارة الطلبات والمواعيد</h2>
+                        <p style="color:#666;">تابع طلبات عملائك، وافق على المواعيد، وحدث حالات التفصيل بسهولة.</p>
+                    </div>
+                    
+                    <!-- Filters -->
+                    <div class="card" style="padding: 10px 20px; margin-bottom: 0;">
+                        <form asp-controller="Tailor" asp-action="Orders" method="get" style="display:flex; gap:10px; align-items:center;">
+                            <label for="statusFilter" style="font-size:13px; font-weight:bold; color:#555;">الحالة:</label>
+                            <select id="statusFilter" name="statusFilter" onchange="this.form.submit()" style="padding: 8px 12px; border-radius:8px; border:1px solid #ead6cc; font-size:13px;">
+                                <option value="">كل الطلبات</option>
+                                <option value="pending" selected="@(statusFilter == "pending" ? "selected" : null)">بانتظار الموافقة</option>
+                                <option value="in_progress" selected="@(statusFilter == "in_progress" ? "selected" : null)">قيد التنفيذ</option>
+                                <option value="completed" selected="@(statusFilter == "completed" ? "selected" : null)">مكتمل</option>
+                                <option value="cancelled" selected="@(statusFilter == "cancelled" ? "selected" : null)">ملغي</option>
+                            </select>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Orders List -->
+                @if (Model != null && Model.Any())
+                {
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        @foreach (var order in Model)
+                        {
+                            <div class="card" style="border-right: 5px solid @(order.Status switch { "pending" => "#ffc107", "in_progress" => "#17a2b8", "completed" => "#28a745", "cancelled" => "#dc3545", _ => "#ddd" });">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:15px; margin-bottom:15px; border-bottom:1px solid #f9ece6; padding-bottom:10px;">
+                                    <div>
+                                        <span style="font-weight:bold; font-size:16px; color:#d96b4c;">طلب رقم #@order.OrderNumber</span>
+                                        <span class="badge badge-@(order.Status?.Replace("_", "-"))" style="margin-right:10px;">
+                                            @(order.Status switch {
+                                                "pending" => "بانتظار الموافقة",
+                                                "in_progress" => "قيد التنفيذ",
+                                                "completed" => "مكتمل",
+                                                "cancelled" => "ملغي",
+                                                _ => order.Status
+                                            })
+                                        </span>
+                                    </div>
+                                    <span style="color:#777; font-size:13px;">الموعد: @order.Date @order.Time</span>
+                                </div>
+
+                                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:15px; margin-bottom:15px; font-size:14px;">
+                                    <div>
+                                        <strong>اسم العميل:</strong> @order.FullName
+                                    </div>
+                                    <div>
+                                        <strong>رقم هاتف العميل:</strong> @order.Phone
+                                    </div>
+                                    <div>
+                                        <strong>نوع الطلب:</strong> @(order.Type == "custom" ? "تصميم مخصص" : "حجز موعد قياس")
+                                    </div>
+                                    <div>
+                                        <strong>السعر الكلي:</strong> <span class="price">@order.Price JOD</span>
+                                    </div>
+                                </div>
+
+                                <div style="background:#fffaf8; border:1px solid #f6e7df; border-radius:10px; padding:12px; margin-bottom:15px; font-size:13px;">
+                                    <p style="margin-bottom:8px;"><strong>تفاصيل وطلبات العميل:</strong></p>
+                                    <p style="color:#555;">@order.Notes</p>
+
+                                    @if (order.Type == "custom")
+                                    {
+                                        <p style="margin-top:10px; border-top: 1px dashed #ead6cc; padding-top:8px;"><strong>القياسات المطلوبة (سم):</strong></p>
+                                        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:5px; color:#555;">
+                                            <span>الصدر: @order.Chest سم</span>
+                                            <span>الخصر: @order.Waist سم</span>
+                                            <span>الأرداف: @order.Hips سم</span>
+                                            <span>الكتف: @order.Shoulder سم</span>
+                                            <span>الذراع: @order.Arm سم</span>
+                                            <span>الطول: @order.Length سم</span>
+                                        </div>
+                                    }
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                                    @if (order.Status == "pending")
+                                    {
+                                        <form asp-controller="Tailor" asp-action="UpdateOrderStatus" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="orderId" value="@order.Id">
+                                            <input type="hidden" name="newStatus" value="in_progress">
+                                            <button type="submit" class="btn-main" style="background:#28a745; font-size:13px; padding:8px 16px;">قبول وبدء العمل</button>
+                                        </form>
+                                        
+                                        <form asp-controller="Tailor" asp-action="UpdateOrderStatus" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="orderId" value="@order.Id">
+                                            <input type="hidden" name="newStatus" value="cancelled">
+                                            <button type="submit" class="btn-main" style="background:#dc3545; font-size:13px; padding:8px 16px;">رفض الطلب</button>
+                                        </form>
+                                    }
+                                    else if (order.Status == "in_progress")
+                                    {
+                                        <form asp-controller="Tailor" asp-action="UpdateOrderStatus" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="orderId" value="@order.Id">
+                                            <input type="hidden" name="newStatus" value="completed">
+                                            <button type="submit" class="btn-main" style="background:#007bff; font-size:13px; padding:8px 16px;">تم الإنجاز والجاهزية</button>
+                                        </form>
+                                        
+                                        <form asp-controller="Tailor" asp-action="UpdateOrderStatus" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="orderId" value="@order.Id">
+                                            <input type="hidden" name="newStatus" value="cancelled">
+                                            <button type="submit" class="btn-main" style="background:#dc3545; font-size:13px; padding:8px 16px;">إلغاء الطلب</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span style="font-size:12px; color:#888; font-weight:bold;">لا توجد إجراءات إضافية</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div style="text-align: center; padding: 60px 0; background: white; border-radius: 20px; border: 1px solid var(--border-color);">
+                        <h3>لا توجد طلبات تطابق الفلتر المختار</h3>
+                        <p style="color:#666; margin-top:10px;">سيظهر هنا أي طلب جديد يقوم العملاء بحجزه معك.</p>
+                    </div>
+                }
+            </div>
+        </main>
+    </div>
+</body>
+</html>

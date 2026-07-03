@@ -1,0 +1,116 @@
+﻿@{
+    ViewData["Title"] = "طلب تصميم مخصص";
+    var tailors = ViewBag.Tailors as List<Graduation_Project.Models.Tailor> ?? new List<Graduation_Project.Models.Tailor>();
+    var selectedTailorId = ViewBag.SelectedTailorId as int?;
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1>اطلب تصميمك المخصص</h1>
+        <p>أرسل مقاساتك الدقيقة واشرح فكرتك وسيتولى خياطك المفضل تنفيذها بدقة واحترافية عالية</p>
+    </div>
+</section>
+
+<section style="padding: 20px 0;">
+    <div class="container">
+        <div class="order-layout">
+
+            <!-- Custom Order Form -->
+            <div class="card">
+                <h2 style="margin-bottom: 20px; border-bottom: 2px solid #fff2ec; padding-bottom: 10px; color:#b9573d;">تفاصيل الطلب والقياسات</h2>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="error-message" style="display: block;">
+                        @Html.ValidationSummary(true)
+                    </div>
+                }
+
+                <form asp-controller="Order" asp-action="CustomOrder" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="tailorId">الخياط المفضل</label>
+                            <select id="tailorId" name="tailorId" required>
+                                <option value="">اختر خياطاً لتنفيذ التصميم</option>
+                                @foreach (var tailor in tailors)
+                                {
+                                    <option value="@tailor.Id" selected="@(selectedTailorId == tailor.Id ? "selected" : null)">@tailor.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="category">تصنيف الملبس</label>
+                            <select id="category" name="category" required>
+                                <option value="فستان سهرة">فستان سهرة / أعراس</option>
+                                <option value="بدلة رجالية">بدلة رجالية رسمية</option>
+                                <option value="عباءة">عباءة أو جلابية</option>
+                                <option value="قميص/بنطال">قميص أو بنطال مخصص</option>
+                                <option value="آخر">آخر</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group full">
+                            <label style="font-weight:bold; color:#b9573d;">المقاسات الشخصية بالـ (سم) - مطلوبة بدقة</label>
+                            <div class="measurements" style="margin-top:8px;">
+                                <div class="input-group">
+                                    <label for="chest">محيط الصدر</label>
+                                    <input type="number" id="chest" name="chest" required placeholder="سم" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="waist">محيط الخصر</label>
+                                    <input type="number" id="waist" name="waist" required placeholder="سم" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="hips">محيط الأرداف</label>
+                                    <input type="number" id="hips" name="hips" required placeholder="سم" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="shoulder">عرض الكتف</label>
+                                    <input type="number" id="shoulder" name="shoulder" required placeholder="سم" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="arm">طول الذراع</label>
+                                    <input type="number" id="arm" name="arm" required placeholder="سم" step="0.1">
+                                </div>
+                                <div class="input-group">
+                                    <label for="length">الطول الكلي</label>
+                                    <input type="number" id="length" name="length" required placeholder="سم" step="0.1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group full">
+                            <label for="description">وصف التصميم والمواصفات</label>
+                            <textarea id="description" name="description" required placeholder="اكتب تفاصيل القصة، الموديل، الألوان المطلوبة، الإضافات (خرز، دانتيل، تطريز)..."></textarea>
+                        </div>
+
+                        <div class="input-group full">
+                            <label for="notes">ملاحظات التوصيل أو مواعيد نهائية</label>
+                            <input type="text" id="notes" name="notes" placeholder="مثال: يرجى التفصيل قبل تاريخ 2025/12/15 لوجود مناسبة">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-main" style="width:100%; margin-top:25px; font-family:inherit;">إرسال طلب التصميم</button>
+                </form>
+            </div>
+
+            <!-- Side Panel Instructions -->
+            <aside class="card">
+                <h3 style="color:#b9573d; margin-bottom:15px;">قبل الإرسال</h3>
+                <ul class="summary-list" style="padding:0; list-style:none;">
+                    <li><span>الخياط:</span><strong>مطلوب لتحديد الوجهة</strong></li>
+                    <li><span>القياسات:</span><strong>أساسية للتفصيل بدقة</strong></li>
+                    <li><span>السعر:</span><strong>يحدد لاحقاً من قبل الخياط</strong></li>
+                    <li><span>الحالة:</span><strong>قيد المراجعة والتدقيق</strong></li>
+                </ul>
+                <div style="margin-top:20px; background:#fffbf7; border:1px solid #f0dfd7; border-radius:10px; padding:12px; font-size:13px; color:#555;">
+                    💡 <strong>نصيحة:</strong> يرجى التأكد من أخذ المقاسات بمساعدة شخص آخر وباستخدام شريط قياس مرن لضمان الملاءمة التامة للملبس.
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</section>
